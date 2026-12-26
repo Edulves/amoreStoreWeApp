@@ -1,0 +1,11 @@
+@api = http://localhost:5275
+
+### Login
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "<e-mail do .env>", "senha": "<senha do .env>" }
+
+### Usuário logado (cole o accessToken)
+GET {{api}}/api/auth/me
+Authorization: Bearer <token>

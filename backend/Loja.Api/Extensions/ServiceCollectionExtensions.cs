@@ -1,0 +1,91 @@
+using System.Security.Claims;
+using System.Text;
+using System.Threading.RateLimiting;
+using Loja.Api.Data;
+using Loja.Api.Middlewares;
+using Loja.Api.Models.Entities;
+using Loja.Api.Repositories;
+using Loja.Api.Repositories.Interfaces;
+using Loja.Api.Security;
+using Loja.Api.Services;
+using Loja.Api.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+
+namespace Loja.Api.Extensions;
+
+public static class ServiceCollectionExtensions
+{
+    public static IServiceCollection AddBancoDeDados(this IServiceCollection services, IConfiguration config)
+    {
+        var connectionString = config.GetConnectionString("DefaultConnection");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException(
+                "ConnectionStrings__DefaultConnection não configurada (defina no arquivo .env).");
+
+        services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString));
+        return services;
+    }
+
+    public static IServiceCollection AddCamadas(this IServiceCollection services)
+    {
+        // Repositories
+        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+
+        // Services
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddSingleton<ITokenService, TokenService>();
+        services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+        // Erros
+        services.AddProblemDetails();
+        services.AddExceptionHandler<GlobalExceptionHandler>();
+        return services;
+    }
+
+    public static IServiceCollection AddAutenticacaoJwt(this IServiceCollection services, IConfiguration config)
+    {
+        var secao = config.GetSection(JwtOptions.Secao);
+        services.AddOptions<JwtOptions>()
+            .Bind(secao)
+            .Validate(o => o.Key.Length >= 32, "Jwt__Key deve ter no mínimo 32 caracteres (defina no arquivo .env).")
+            .ValidateOnStart();
+
+        var jwt = secao.Get<JwtOptions>() ?? new JwtOptions();
+
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(o =>
+            {
+                o.MapInboundClaims = false;
+                o.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = jwt.Issuer,
+                    ValidateAudience = true,
+                    ValidAudience = jwt.Audience,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)),
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.FromSeconds(30),
+                    RoleClaimType = ClaimTypes.Role,
+                    NameClaimType = "name"
+                };
+            });
+
+        services.AddAuthorization();
+
+        // Limita tentativas nos endpoints de autenticação: 10 por minuto por IP
+        services.AddRateLimiter(o =>
+        {
+            o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            o.AddPolicy("auth", ctx => RateLimitPartition.GetFixedWindowLimiter(
+                ctx.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+        });
+
+        return services;
+    }
+}

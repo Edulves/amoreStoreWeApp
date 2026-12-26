@@ -1,0 +1,60 @@
+# Sistema de Gerenciamento de Loja de Roupas
+
+Plano completo do projeto: [docs/PLANO.md](docs/PLANO.md)
+
+- `backend/` — API C# .NET 10 (monolito em camadas, EF Core, PostgreSQL)
+- `frontend/` — React + Vite + TypeScript
+
+## Pré-requisitos
+
+- .NET SDK 10 (instalado em `~/.dotnet`). Adicione ao `~/.bashrc`:
+  ```bash
+  export DOTNET_ROOT=$HOME/.dotnet
+  export PATH=$HOME/.dotnet:$HOME/.dotnet/tools:$PATH
+  ```
+- `libicu` — sem ela o `dotnet` (CLI) não inicia. Instale com `sudo apt install libicu-dev`
+  ou, como alternativa, `export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`.
+- Node.js 20+
+- PostgreSQL acessível (configurado no `.env`)
+
+## Configuração (.env)
+
+Copie `backend/Loja.Api/.env.example` para `backend/Loja.Api/.env` e preencha a conexão com o banco,
+a chave do JWT (`openssl rand -base64 48`) e os dados do administrador inicial. O `.env` está no `.gitignore` e nunca deve ser versionado.
+Variáveis definidas no ambiente têm prioridade sobre o arquivo.
+
+## Como rodar
+
+Back-end (http://localhost:5275, documentação em http://localhost:5275/scalar):
+```bash
+cd backend/Loja.Api
+dotnet run --launch-profile http
+```
+Ao iniciar, as migrations pendentes são aplicadas no PostgreSQL e, se não houver usuários, o administrador inicial é criado
+(variáveis `AdminInicial__*` do `.env`).
+
+Front-end (http://localhost:5173 — o Vite encaminha `/api` para o back-end):
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Autenticação (etapa 1)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `POST /api/auth/login` | público | Retorna access token (JWT, 15 min) e grava o refresh token em cookie HttpOnly |
+| `POST /api/auth/refresh` | cookie | Rotaciona o refresh token e devolve novo access token |
+| `POST /api/auth/logout` | público | Revoga o refresh token e apaga o cookie |
+| `GET /api/auth/me` | autenticado | Dados do usuário logado |
+| `POST /api/auth/registrar` | Admin | Cria usuário (Admin, Gerente ou Vendedor) |
+
+Proteções: senha com hash PBKDF2, bloqueio de 15 min após 5 senhas erradas, limite de 10 requisições/min
+por IP nos endpoints de login/refresh, detecção de reuso de refresh token (encerra todas as sessões).
+
+Nova migration:
+```bash
+cd backend/Loja.Api
+dotnet ef migrations add NomeDaMigration -o Data/Migrations
+```
