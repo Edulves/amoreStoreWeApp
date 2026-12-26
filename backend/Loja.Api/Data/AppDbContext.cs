@@ -7,6 +7,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<Empresa> Empresas => Set<Empresa>();
+    public DbSet<EmpresaLogo> EmpresaLogos => Set<EmpresaLogo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

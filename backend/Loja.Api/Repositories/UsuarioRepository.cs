@@ -7,6 +7,9 @@ namespace Loja.Api.Repositories;
 
 public class UsuarioRepository(AppDbContext db) : IUsuarioRepository
 {
+    public Task<List<Usuario>> ListarAsync() =>
+        db.Usuarios.AsNoTracking().OrderByDescending(u => u.Ativo).ThenBy(u => u.Nome).ToListAsync();
+
     public Task<Usuario?> ObterPorIdAsync(int id) =>
         db.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
 

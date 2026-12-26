@@ -7,6 +7,6 @@ public interface IAuthService
     Task<AuthResultado> LoginAsync(LoginRequest request);
     Task<AuthResultado> RenovarAsync(string refreshToken);
     Task LogoutAsync(string? refreshToken);
-    Task<UsuarioDto> RegistrarAsync(RegistrarUsuarioRequest request);
+    Task<AuthResultado> AlterarSenhaAsync(int usuarioId, AlterarSenhaRequest request);
     Task<UsuarioDto> ObterUsuarioAsync(int usuarioId);
 }

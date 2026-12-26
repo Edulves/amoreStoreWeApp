@@ -34,9 +34,12 @@ public static class ServiceCollectionExtensions
         // Repositories
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+        services.AddScoped<IEmpresaRepository, EmpresaRepository>();
 
         // Services
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<IEmpresaService, EmpresaService>();
         services.AddSingleton<ITokenService, TokenService>();
         services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 

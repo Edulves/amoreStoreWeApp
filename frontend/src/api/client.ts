@@ -47,9 +47,10 @@ api.interceptors.response.use(
   (resposta) => resposta,
   async (erro: AxiosError) => {
     const original = erro.config as ConfigComRetry | undefined
-    const ehRotaDeAuth = original?.url?.startsWith('/auth/')
+    // Nestas rotas um 401 não significa token vencido, então não adianta renovar a sessão
+    const ehRotaDeSessao = ['/auth/login', '/auth/refresh', '/auth/logout'].includes(original?.url ?? '')
 
-    if (erro.response?.status === 401 && original && !original._tentouRenovar && !ehRotaDeAuth) {
+    if (erro.response?.status === 401 && original && !original._tentouRenovar && !ehRotaDeSessao) {
       original._tentouRenovar = true
       try {
         await renovarSessao()
@@ -73,4 +74,13 @@ export function mensagemDeErro(erro: unknown, padrao = 'Não foi possível concl
     return primeiroErro ?? dados?.title ?? padrao
   }
   return padrao
+}
+
+/** Erros de validação da API por campo, com a chave no formato do front ("RazaoSocial" vira "razaoSocial"). */
+export function errosPorCampo(erro: unknown): Record<string, string> {
+  if (!axios.isAxiosError(erro)) return {}
+  const dados = erro.response?.data as { errors?: Record<string, string[]> } | undefined
+  return Object.fromEntries(
+    Object.entries(dados?.errors ?? {}).map(([campo, msgs]) => [campo.charAt(0).toLowerCase() + campo.slice(1), msgs[0]]),
+  )
 }

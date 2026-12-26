@@ -1,24 +1,26 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { Pagina } from '../components/Pagina'
+import { useEmpresa } from '../hooks/useEmpresa'
 
 /** Página inicial provisória. Será substituída pelo dashboard na etapa 8. */
 export default function DashboardPage() {
-  const { usuario, logout } = useAuth()
+  const { usuario } = useAuth()
+  const { data: empresa } = useEmpresa()
+  const faltaCadastrarLoja = usuario?.perfil === 'Admin' && empresa?.nome === ''
 
   return (
-    <div className="app">
-      <header className="app__topo">
-        <strong>Loja</strong>
-        <div className="app__usuario">
-          <span>
-            {usuario?.nome} · <em>{usuario?.perfil}</em>
-          </span>
-          <button onClick={logout}>Sair</button>
-        </div>
-      </header>
-      <main className="app__conteudo">
-        <h1>Olá, {usuario?.nome.split(' ')[0]}!</h1>
-        <p>Login funcionando. Os módulos da loja serão adicionados nas próximas etapas.</p>
-      </main>
-    </div>
+    <Pagina titulo="Início" descricao={`Olá, ${usuario?.nome.split(' ')[0]}.`}>
+      {faltaCadastrarLoja ? (
+        <>
+          <p>Comece pelos dados da loja: o nome e a logo aparecem na etiqueta do menu.</p>
+          <Link className="botao" to="/empresa">
+            Preencher dados da loja
+          </Link>
+        </>
+      ) : (
+        <p>O resumo de vendas, estoque e contas do dia aparecerá aqui quando esses módulos estiverem prontos.</p>
+      )}
+    </Pagina>
   )
 }

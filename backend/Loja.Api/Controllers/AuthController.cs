@@ -1,5 +1,4 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
+using Loja.Api.Extensions;
 using Loja.Api.Models.DTOs.Auth;
 using Loja.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -51,16 +50,18 @@ public class AuthController(IAuthService authService) : ControllerBase
     [Authorize]
     public async Task<ActionResult<UsuarioDto>> Me()
     {
-        var id = User.FindFirstValue(JwtRegisteredClaimNames.Sub) ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
-        return Ok(await authService.ObterUsuarioAsync(int.Parse(id!)));
+        return Ok(await authService.ObterUsuarioAsync(User.ObterId()));
     }
 
-    [HttpPost("registrar")]
-    [Authorize(Roles = "Admin")]
-    public async Task<ActionResult<UsuarioDto>> Registrar(RegistrarUsuarioRequest request)
+    /// <summary>Troca a própria senha. Devolve uma sessão nova, pois todas as anteriores são encerradas.</summary>
+    [HttpPut("senha")]
+    [Authorize]
+    [EnableRateLimiting("auth")]
+    public async Task<ActionResult<AuthResponse>> AlterarSenha(AlterarSenhaRequest request)
     {
-        var usuario = await authService.RegistrarAsync(request);
-        return Created($"/api/usuarios/{usuario.Id}", usuario);
+        var resultado = await authService.AlterarSenhaAsync(User.ObterId(), request);
+        GravarCookie(resultado);
+        return Ok(resultado.Resposta);
     }
 
     private void GravarCookie(AuthResultado resultado) =>

@@ -19,4 +19,7 @@ public class Usuario
     public DateTime? UltimoLoginEm { get; set; }
 
     public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
+
+    /// <summary>E-mails são gravados e comparados sempre neste formato.</summary>
+    public static string NormalizarEmail(string email) => email.Trim().ToLowerInvariant();
 }

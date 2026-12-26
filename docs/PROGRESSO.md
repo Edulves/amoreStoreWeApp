@@ -1,0 +1,88 @@
+# Progresso e Anotações
+
+Onde o projeto está e o que não podemos esquecer. O escopo de cada etapa fica em [PLANO.md](PLANO.md)
+e as instruções para rodar, no [README](../README.md).
+
+**Atualize ao terminar cada etapa ou tomar uma decisão importante. Nunca coloque senhas ou chaves aqui.**
+
+## Situação atual
+
+- **Última etapa concluída:** 2 — Usuários e Perfil da empresa
+- **Próxima:** 3 — Cadastros base (não iniciada)
+- **Atualizado em:** 26/12/2026
+
+## Etapas
+
+- [x] 1. Fundação + Login
+- [x] 2. Usuários e Perfil da empresa
+- [ ] 3. Cadastros base
+- [ ] 4. Produtos e Estoque
+- [ ] 5. Frente de Caixa (PDV)
+- [ ] 6. Crediário
+- [ ] 7. Financeiro
+- [ ] 8. Dashboard, Indicadores e Metas
+- [ ] 9. Relatórios
+- [ ] 10. Etiquetas e código de barras
+- [ ] 11. Extras (opcionais)
+- [ ] 12. Deploy
+
+## Regras importantes
+
+- **Banco de dados:** o usuário do PostgreSQL deve criar apenas tabelas. Alterações só por migrations;
+  perguntar antes de criar qualquer outra coisa (banco, schema etc.).
+- **Migrations são aplicadas sozinhas** quando a API inicia, no banco configurado no `.env`.
+- **Segredos ficam só no `.env`**, que não é versionado. Ao criar uma variável nova, incluí-la sem valor no `.env.example`.
+- **`AdminInicial__*` só vale com o banco sem usuários.** Mudar no `.env` não altera a senha de um admin já criado.
+- **Camadas:** Controller → Service → Repository → DbContext. Controller não acessa o banco; Service não conhece HTTP.
+
+## Decisões
+
+| Data | Decisão | Motivo |
+|---|---|---|
+| 12/12/2026 | PostgreSQL no lugar do SQLite | Usar o banco `gestao_loja` já disponível |
+| 12/12/2026 | Access token só em memória e refresh token em cookie HttpOnly | Reduzir o risco de roubo de token por XSS |
+| 12/12/2026 | Vite encaminha `/api` para o back-end | Mesma origem: o cookie funciona sem CORS |
+| 26/12/2026 | Back-end e front-end no mesmo repositório | Uma funcionalidade muda os dois juntos; mais simples de manter |
+| 26/12/2026 | Credenciais do admin inicial no `.env` | Não deixar senha no código nem no histórico do git |
+| 26/12/2026 | Usuário é desativado, nunca excluído | Preservar o histórico (vendas, caixa) ligado a ele |
+| 26/12/2026 | Admin não muda o próprio perfil nem se desativa | Não ficar trancado para fora do sistema |
+| 26/12/2026 | Troca de senha e desativação excluem os refresh tokens, em vez de revogar | Um token revogado reapresentado por outro aparelho derrubaria também a sessão nova |
+| 26/12/2026 | Logo guardada no banco, em tabela própria, até 1 MB (PNG, JPG ou WebP) | Entra no backup do banco e dispensa pasta de arquivos no servidor |
+| 26/12/2026 | CNPJ aceita o formato alfanumérico | Em vigor para novos CNPJs desde julho/2026 |
+| 26/12/2026 | Identidade visual: etiqueta de tecido costurada no menu, cor ameixa, fonte Archivo | A linha mostarda só aparece na etiqueta e na página atual; o resto fica discreto |
+
+## Pendências e ideias
+
+- [ ] Criar testes automatizados (xUnit e Vitest estão no plano, mas ainda não existem)
+- [ ] Definir um banco separado para testes, criado pelo administrador do PostgreSQL
+- [ ] Atualizar a dependência `Microsoft.Bcl.Cryptography` 10.0.2 (indireta): o build avisa de vulnerabilidade alta (NU1903, GHSA-jhxf-6qff-p2jg)
+- [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
+- [ ] Trocar a senha do admin de teste antes de qualquer uso real
+- [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
+
+## Problemas conhecidos
+
+| Sintoma | Causa e solução |
+|---|---|
+| `dotnet` não inicia: "Couldn't find a valid ICU package" | Falta a `libicu`: `sudo apt install libicu-dev` |
+| API cai ao iniciar com "Failed to connect" | O PostgreSQL está parado, ou host/porta estão errados no `.env` |
+| Login diz "Muitas tentativas de login" | 5 senhas erradas bloqueiam a conta por 15 minutos |
+| "Failed executing DbCommand" na primeira execução | Inofensivo: o EF Core procura a tabela de migrations antes de criá-la |
+
+## Histórico
+
+### Etapa 1 — Fundação + Login (concluída em 26/12/2026)
+
+- API em camadas com login, renovação de sessão, logout e cadastro de usuário (só Admin)
+- Perfis Admin, Gerente e Vendedor; bloqueio por tentativas e limite de requisições
+- Tela de login, sessão restaurada ao recarregar e rotas protegidas; a página inicial ainda é provisória
+- Testado pela API e no navegador (entrar e sair)
+
+### Etapa 2 — Usuários e Perfil da empresa (concluída em 26/12/2026)
+
+- Usuários (só Admin): listar, criar, editar, desativar e redefinir senha; `POST /api/auth/registrar` virou `POST /api/usuarios`
+- Minha conta: troca da própria senha, que encerra as sessões dos outros aparelhos
+- Dados da loja (só Admin altera): identificação, contato, endereço e logo; migration `Empresa` cria `Empresas` e `EmpresaLogos`
+- Layout com menu lateral (gaveta no celular); novos itens entram na lista `itens` de `components/Layout.tsx`
+- Entraram TanStack Query, React Hook Form e Zod, previstos no plano
+- Testado pela API e no navegador, em um PostgreSQL local descartável

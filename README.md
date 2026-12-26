@@ -48,10 +48,25 @@ npm run dev
 | `POST /api/auth/refresh` | cookie | Rotaciona o refresh token e devolve novo access token |
 | `POST /api/auth/logout` | público | Revoga o refresh token e apaga o cookie |
 | `GET /api/auth/me` | autenticado | Dados do usuário logado |
-| `POST /api/auth/registrar` | Admin | Cria usuário (Admin, Gerente ou Vendedor) |
+| `PUT /api/auth/senha` | autenticado | Troca a própria senha e encerra as outras sessões |
 
 Proteções: senha com hash PBKDF2, bloqueio de 15 min após 5 senhas erradas, limite de 10 requisições/min
 por IP nos endpoints de login/refresh, detecção de reuso de refresh token (encerra todas as sessões).
+
+## Usuários e dados da loja (etapa 2)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/usuarios`, `GET /api/usuarios/{id}` | Admin | Consulta usuários |
+| `POST /api/usuarios` | Admin | Cria usuário (Admin, Gerente ou Vendedor) |
+| `PUT /api/usuarios/{id}` | Admin | Altera nome, e-mail, perfil e situação (ativo/desativado) |
+| `PUT /api/usuarios/{id}/senha` | Admin | Redefine a senha de outro usuário |
+| `GET /api/empresa` | autenticado | Dados da loja |
+| `PUT /api/empresa` | Admin | Altera os dados da loja |
+| `GET /api/empresa/logo` | público | Imagem da logo |
+| `PUT` / `DELETE /api/empresa/logo` | Admin | Envia (campo `arquivo`, até 1 MB) ou remove a logo |
+
+## Migrations
 
 Nova migration:
 ```bash

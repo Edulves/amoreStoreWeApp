@@ -23,7 +23,7 @@ public class AuthService(
 
     public async Task<AuthResultado> LoginAsync(LoginRequest request)
     {
-        var usuario = await usuarios.ObterPorEmailAsync(NormalizarEmail(request.Email));
+        var usuario = await usuarios.ObterPorEmailAsync(Usuario.NormalizarEmail(request.Email));
 
         // Mesma mensagem para e-mail inexistente e senha errada: não revela quais e-mails existem
         if (usuario is null || !usuario.Ativo)
@@ -88,23 +88,24 @@ public class AuthService(
         }
     }
 
-    public async Task<UsuarioDto> RegistrarAsync(RegistrarUsuarioRequest request)
+    public async Task<AuthResultado> AlterarSenhaAsync(int usuarioId, AlterarSenhaRequest request)
     {
-        var email = NormalizarEmail(request.Email);
-        if (await usuarios.EmailExisteAsync(email))
-            throw new ConflitoException("Já existe um usuário com este e-mail.");
+        var usuario = await usuarios.ObterPorIdAsync(usuarioId);
+        if (usuario is null || !usuario.Ativo)
+            throw new NaoAutorizadoException("Sessão inválida.");
 
-        var usuario = new Usuario
-        {
-            Nome = request.Nome.Trim(),
-            Email = email,
-            Perfil = request.Perfil
-        };
-        usuario.SenhaHash = hasher.HashPassword(usuario, request.Senha);
+        if (hasher.VerifyHashedPassword(usuario, usuario.SenhaHash, request.SenhaAtual) == PasswordVerificationResult.Failed)
+            throw new RegraNegocioException("A senha atual está incorreta.");
 
-        await usuarios.AdicionarAsync(usuario);
+        if (request.NovaSenha == request.SenhaAtual)
+            throw new RegraNegocioException("A nova senha deve ser diferente da atual.");
+
+        usuario.SenhaHash = hasher.HashPassword(usuario, request.NovaSenha);
         await usuarios.SalvarAsync();
-        return UsuarioDto.De(usuario);
+
+        // Encerra as sessões dos outros aparelhos e abre uma nova para este
+        await refreshTokens.ExcluirTodosDoUsuarioAsync(usuarioId);
+        return await EmitirTokensAsync(usuario);
     }
 
     public async Task<UsuarioDto> ObterUsuarioAsync(int usuarioId)
@@ -130,6 +131,4 @@ public class AuthService(
 
         return new AuthResultado(new AuthResponse(accessToken, expiraEm, UsuarioDto.De(usuario)), refresh, refreshExpiraEm);
     }
-
-    private static string NormalizarEmail(string email) => email.Trim().ToLowerInvariant();
 }

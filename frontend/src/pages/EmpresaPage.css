@@ -1,0 +1,33 @@
+.empresa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* No HTML a etiqueta vem antes, para aparecer no topo em telas pequenas */
+.empresa__etiqueta {
+  order: 1;
+  position: sticky;
+  top: 40px;
+}
+
+.empresa__tecido {
+  padding: 28px 20px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: var(--cor-primaria-escura);
+}
+
+@media (max-width: 1080px) {
+  .empresa {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .empresa__etiqueta {
+    order: 0;
+    position: static;
+    max-width: 320px;
+  }
+}

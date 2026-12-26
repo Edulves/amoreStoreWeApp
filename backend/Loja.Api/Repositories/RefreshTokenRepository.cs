@@ -20,5 +20,8 @@ public class RefreshTokenRepository(AppDbContext db) : IRefreshTokenRepository
             .ExecuteUpdateAsync(s => s.SetProperty(r => r.RevogadoEm, agora));
     }
 
+    public Task ExcluirTodosDoUsuarioAsync(int usuarioId) =>
+        db.RefreshTokens.Where(r => r.UsuarioId == usuarioId).ExecuteDeleteAsync();
+
     public Task SalvarAsync() => db.SaveChangesAsync();
 }

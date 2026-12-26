@@ -30,7 +30,7 @@ public static class DbSeeder
         var admin = new Usuario
         {
             Nome = config["AdminInicial:Nome"] ?? "Administrador",
-            Email = email.Trim().ToLowerInvariant(),
+            Email = Usuario.NormalizarEmail(email),
             Perfil = PerfilUsuario.Admin
         };
         admin.SenhaHash = hasher.HashPassword(admin, senha);
