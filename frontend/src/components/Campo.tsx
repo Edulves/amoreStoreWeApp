@@ -44,3 +44,18 @@ export function CampoSelecao({ rotulo, erro, dica, colunas, ...select }: Base & 
     </Moldura>
   )
 }
+
+export function CampoTexto({ rotulo, erro, dica, colunas, ...textarea }: Base & ComponentProps<'textarea'>) {
+  const id = useId()
+  return (
+    <Moldura {...{ id, rotulo, erro, dica, colunas }}>
+      <textarea
+        id={id}
+        rows={3}
+        aria-invalid={!!erro}
+        aria-describedby={erro || dica ? `${id}-ajuda` : undefined}
+        {...textarea}
+      />
+    </Moldura>
+  )
+}

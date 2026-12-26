@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { mensagemDeErro } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
+import { ErroConsulta } from '../components/ErroConsulta'
 import { Pagina } from '../components/Pagina'
 import { Painel } from '../components/Painel'
 import { EditarUsuario, NovoUsuario } from '../components/usuarios/FormulariosUsuario'
@@ -8,7 +8,7 @@ import { RedefinirSenha } from '../components/usuarios/RedefinirSenha'
 import { useUsuarios } from '../hooks/useUsuarios'
 import type { UsuarioDetalhe } from '../types/usuario'
 import { formatarDataHora } from '../utils/formatos'
-import './UsuariosPage.css'
+import '../components/Tabela.css'
 
 type PainelAberto = { tipo: 'novo' } | { tipo: 'editar'; usuario: UsuarioDetalhe } | null
 
@@ -46,22 +46,17 @@ export default function UsuariosPage() {
 
       {isPending && <p>Carregando usuários…</p>}
 
-      {error && (
-        <div className="aviso aviso--erro" role="alert">
-          {mensagemDeErro(error, 'Não foi possível carregar os usuários.')}{' '}
-          <button type="button" className="botao botao--texto" onClick={() => refetch()}>
-            Tentar de novo
-          </button>
-        </div>
-      )}
+      {error && <ErroConsulta erro={error} mensagem="Não foi possível carregar os usuários." tentarDeNovo={refetch} />}
 
       {usuarios && (
-        <table className="usuarios">
+        <table className="tabela">
           <thead>
             <tr>
               <th scope="col">Nome</th>
               <th scope="col">Perfil</th>
-              <th scope="col">Último acesso</th>
+              <th scope="col" className="tabela__opcional">
+                Último acesso
+              </th>
               <th scope="col">
                 <span className="so-leitor">Ações</span>
               </th>
@@ -69,19 +64,19 @@ export default function UsuariosPage() {
           </thead>
           <tbody>
             {usuarios.map((u) => (
-              <tr key={u.id} className={u.ativo ? undefined : 'usuarios__desativado'}>
+              <tr key={u.id} className={u.ativo ? undefined : 'tabela__desativado'}>
                 <td>
-                  <span className="usuarios__nome">
+                  <span className="tabela__nome">
                     {u.nome}
                     {u.id === logado?.id && ' (você)'}
                   </span>
-                  <span className="usuarios__email">{u.email}</span>
+                  <span className="tabela__detalhe">{u.email}</span>
                 </td>
                 <td>
                   {u.perfil}
-                  {!u.ativo && <span className="usuarios__situacao">Desativado</span>}
+                  {!u.ativo && <span className="tabela__situacao">Desativado</span>}
                 </td>
-                <td className="usuarios__acesso">
+                <td className="tabela__numero tabela__opcional">
                   {u.ultimoLoginEm ? formatarDataHora(u.ultimoLoginEm) : 'Nunca entrou'}
                 </td>
                 <td>

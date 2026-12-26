@@ -1,17 +1,12 @@
-export interface DadosEmpresa {
+import type { Endereco } from './cadastros'
+
+export interface DadosEmpresa extends Endereco {
   nome: string
   razaoSocial: string | null
   cnpj: string | null
   inscricaoEstadual: string | null
   telefone: string | null
   email: string | null
-  cep: string | null
-  logradouro: string | null
-  numero: string | null
-  complemento: string | null
-  bairro: string | null
-  cidade: string | null
-  uf: string | null
 }
 
 /** Nome vazio indica que os dados da loja ainda não foram preenchidos. */

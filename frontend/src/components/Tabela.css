@@ -1,69 +1,89 @@
-.usuarios {
+.tabela {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
   border: 1px solid var(--cor-borda);
 }
 
-.usuarios th,
-.usuarios td {
+.tabela th,
+.tabela td {
   padding: 12px 16px;
   text-align: left;
   border-bottom: 1px solid var(--cor-borda);
 }
 
-.usuarios th {
+.tabela th {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--cor-texto-suave);
 }
 
-.usuarios tbody tr:last-child td {
+.tabela tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.usuarios td:last-child {
+.tabela td:last-child {
   width: 1%;
 }
 
-.usuarios__nome,
-.usuarios__email {
+.tabela__nome,
+.tabela__detalhe {
   display: block;
   overflow-wrap: anywhere;
 }
 
-.usuarios__nome {
+.tabela__nome {
   font-weight: 600;
 }
 
-.usuarios__email {
+.tabela__detalhe {
   font-size: 0.9rem;
   color: var(--cor-texto-suave);
 }
 
-.usuarios__acesso {
+.tabela__numero {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.usuarios__desativado td {
+.tabela__desativado td {
   color: var(--cor-texto-suave);
   background: var(--cor-fundo);
 }
 
-.usuarios__situacao {
+.tabela__situacao {
   display: block;
   font-size: 0.85rem;
   color: var(--cor-erro);
 }
 
 @media (max-width: 600px) {
-  .usuarios th:nth-child(3),
-  .usuarios__acesso {
+  .tabela .tabela__opcional {
     display: none;
   }
 
-  .usuarios th,
-  .usuarios td {
+  .tabela th,
+  .tabela td {
     padding: 12px 10px;
   }
+}
+
+/* Pesquisa acima da tabela e navegação entre páginas */
+
+.filtro {
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.paginacao p {
+  margin: 0 auto 0 0;
+  color: var(--cor-texto-suave);
 }

@@ -145,7 +145,8 @@ a {
 }
 
 .campo input,
-.campo select {
+.campo select,
+.campo textarea {
   width: 100%;
   height: 42px;
   padding: 0 12px;
@@ -154,6 +155,12 @@ a {
   background: #fff;
   color: inherit;
   font: inherit;
+}
+
+.campo textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
 }
 
 .campo [aria-invalid='true'] {

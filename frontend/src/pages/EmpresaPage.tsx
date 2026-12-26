@@ -1,39 +1,28 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { mensagemDeErro } from '../api/client'
-import { Campo, CampoSelecao } from '../components/Campo'
+import { Campo } from '../components/Campo'
+import { CamposEndereco } from '../components/CamposEndereco'
+import { ErroConsulta } from '../components/ErroConsulta'
 import { Etiqueta } from '../components/Etiqueta'
 import { Pagina } from '../components/Pagina'
 import { useAtualizarEmpresa, useEmpresa, useEnviarLogo, useRemoverLogo } from '../hooks/useEmpresa'
 import type { DadosEmpresa, Empresa } from '../types/empresa'
 import { aplicarErros } from '../utils/errosFormulario'
-import { formatarCep, formatarCnpj, formatarTelefone } from '../utils/formatos'
+import { camposEndereco } from '../utils/endereco'
+import { formatarCnpj, formatarTelefone } from '../utils/formatos'
+import { paraNulos, paraTextos } from '../utils/textosFormulario'
 import './EmpresaPage.css'
 
-const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')
-
 const campos = [
-  'nome', 'razaoSocial', 'cnpj', 'inscricaoEstadual', 'telefone', 'email',
-  'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf',
+  'nome', 'razaoSocial', 'cnpj', 'inscricaoEstadual', 'telefone', 'email', ...camposEndereco,
 ] as const satisfies readonly (keyof DadosEmpresa)[]
 
 type Formulario = Record<(typeof campos)[number], string>
 
-/** A API usa null para campo vazio e guarda documentos sem pontuação; o formulário usa texto formatado. */
-function paraFormulario(empresa: Empresa): Formulario {
-  const textos = Object.fromEntries(campos.map((c) => [c, empresa[c] ?? ''])) as Formulario
-  return {
-    ...textos,
-    cnpj: formatarCnpj(empresa.cnpj),
-    telefone: formatarTelefone(empresa.telefone),
-    cep: formatarCep(empresa.cep),
-  }
-}
+const paraFormulario = (empresa: Empresa): Formulario => paraTextos(empresa, campos)
 
-function paraApi(dados: Formulario): DadosEmpresa {
-  const valores = Object.fromEntries(campos.map((c) => [c, dados[c].trim() || null]))
-  return { ...(valores as unknown as DadosEmpresa), nome: dados.nome.trim() }
-}
+const paraApi = (dados: Formulario): DadosEmpresa => ({ ...paraNulos(dados, campos), nome: dados.nome.trim() })
 
 export default function EmpresaPage() {
   const { data: empresa, error, refetch } = useEmpresa()
@@ -43,12 +32,7 @@ export default function EmpresaPage() {
       {empresa ? (
         <FormularioEmpresa empresa={empresa} />
       ) : error ? (
-        <div className="aviso aviso--erro" role="alert">
-          {mensagemDeErro(error, 'Não foi possível carregar os dados da loja.')}{' '}
-          <button type="button" className="botao botao--texto" onClick={() => refetch()}>
-            Tentar de novo
-          </button>
-        </div>
+        <ErroConsulta erro={error} mensagem="Não foi possível carregar os dados da loja." tentarDeNovo={refetch} />
       ) : (
         <p>Carregando dados da loja…</p>
       )}
@@ -59,6 +43,7 @@ export default function EmpresaPage() {
 function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
   const atualizar = useAtualizarEmpresa()
   const [salvo, setSalvo] = useState(false)
+  const form = useForm<Formulario>({ defaultValues: paraFormulario(empresa) })
   const {
     register,
     handleSubmit,
@@ -67,7 +52,7 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
     setError,
     control,
     formState: { errors, isSubmitting },
-  } = useForm<Formulario>({ defaultValues: paraFormulario(empresa) })
+  } = form
   const [nome, cidade, uf] = useWatch({ control, name: ['nome', 'cidade', 'uf'] })
 
   const salvar = handleSubmit(async (dados) => {
@@ -81,7 +66,7 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
   })
 
   /** Aplica a pontuação quando a pessoa sai do campo. */
-  const comFormato = (campo: 'cnpj' | 'telefone' | 'cep', formatar: (v: string) => string) =>
+  const comFormato = (campo: 'cnpj' | 'telefone', formatar: (v: string) => string) =>
     register(campo, { onBlur: (e) => setValue(campo, formatar(e.target.value)) })
 
   return (
@@ -119,19 +104,9 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
         />
         <Campo rotulo="E-mail" type="email" colunas={3} erro={errors.email?.message} {...register('email')} />
 
-        <h2>Endereço</h2>
-        <Campo rotulo="CEP" inputMode="numeric" colunas={2} erro={errors.cep?.message} {...comFormato('cep', formatarCep)} />
-        <Campo rotulo="Rua ou avenida" colunas={4} erro={errors.logradouro?.message} {...register('logradouro')} />
-        <Campo rotulo="Número" colunas={2} erro={errors.numero?.message} {...register('numero')} />
-        <Campo rotulo="Complemento" colunas={4} erro={errors.complemento?.message} {...register('complemento')} />
-        <Campo rotulo="Bairro" colunas={6} erro={errors.bairro?.message} {...register('bairro')} />
-        <Campo rotulo="Cidade" colunas={4} erro={errors.cidade?.message} {...register('cidade')} />
-        <CampoSelecao rotulo="Estado" colunas={2} erro={errors.uf?.message} {...register('uf')}>
-          <option value="">Escolha</option>
-          {ufs.map((sigla) => (
-            <option key={sigla}>{sigla}</option>
-          ))}
-        </CampoSelecao>
+        <FormProvider {...form}>
+          <CamposEndereco />
+        </FormProvider>
 
         {errors.root && (
           <p className="aviso aviso--erro" role="alert">

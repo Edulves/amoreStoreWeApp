@@ -66,6 +66,20 @@ por IP nos endpoints de login/refresh, detecção de reuso de refresh token (enc
 | `GET /api/empresa/logo` | público | Imagem da logo |
 | `PUT` / `DELETE /api/empresa/logo` | Admin | Envia (campo `arquivo`, até 1 MB) ou remove a logo |
 
+## Cadastros base (etapa 3)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/categorias`, `GET /api/categorias/{id}` | autenticado | Consulta categorias |
+| `POST /api/categorias`, `PUT /api/categorias/{id}` | Admin, Gerente | Cria ou altera categoria (nome único, sem diferenciar acentos e maiúsculas) |
+| `GET /api/fornecedores`, `GET /api/fornecedores/{id}` | Admin, Gerente | Consulta fornecedores |
+| `POST /api/fornecedores`, `PUT /api/fornecedores/{id}` | Admin, Gerente | Cria ou altera fornecedor (CNPJ opcional e único) |
+| `GET /api/clientes?busca=&pagina=1&tamanhoPagina=30` | autenticado | Pesquisa por nome, CPF ou telefone, em páginas |
+| `GET /api/clientes/{id}` | autenticado | Consulta um cliente |
+| `POST /api/clientes`, `PUT /api/clientes/{id}` | autenticado | Cria ou altera cliente (CPF opcional e único) |
+
+Não há exclusão: os registros são desativados com `"ativo": false`.
+
 ## Migrations
 
 Nova migration:

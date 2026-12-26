@@ -1,4 +1,5 @@
 using Loja.Api.Exceptions;
+using Loja.Api.Extensions;
 using Loja.Api.Models.DTOs.Empresa;
 using Loja.Api.Models.Entities;
 using Loja.Api.Repositories.Interfaces;
@@ -23,18 +24,18 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
         }
 
         empresa.Nome = request.Nome.Trim();
-        empresa.RazaoSocial = Limpar(request.RazaoSocial);
-        empresa.Cnpj = Limpar(request.Cnpj) is { } cnpj ? CnpjAttribute.Normalizar(cnpj) : null;
-        empresa.InscricaoEstadual = Limpar(request.InscricaoEstadual);
-        empresa.Telefone = SoDigitos(request.Telefone);
-        empresa.Email = Limpar(request.Email)?.ToLowerInvariant();
-        empresa.Cep = SoDigitos(request.Cep);
-        empresa.Logradouro = Limpar(request.Logradouro);
-        empresa.Numero = Limpar(request.Numero);
-        empresa.Complemento = Limpar(request.Complemento);
-        empresa.Bairro = Limpar(request.Bairro);
-        empresa.Cidade = Limpar(request.Cidade);
-        empresa.Uf = Limpar(request.Uf)?.ToUpperInvariant();
+        empresa.RazaoSocial = request.RazaoSocial.Limpar();
+        empresa.Cnpj = request.Cnpj.Limpar() is { } cnpj ? CnpjAttribute.Normalizar(cnpj) : null;
+        empresa.InscricaoEstadual = request.InscricaoEstadual.Limpar();
+        empresa.Telefone = request.Telefone.SoDigitos();
+        empresa.Email = request.Email.Limpar()?.ToLowerInvariant();
+        empresa.Cep = request.Cep.SoDigitos();
+        empresa.Logradouro = request.Logradouro.Limpar();
+        empresa.Numero = request.Numero.Limpar();
+        empresa.Complemento = request.Complemento.Limpar();
+        empresa.Bairro = request.Bairro.Limpar();
+        empresa.Cidade = request.Cidade.Limpar();
+        empresa.Uf = request.Uf.Limpar()?.ToUpperInvariant();
 
         await empresas.SalvarAsync();
         return ParaDto(empresa);
@@ -90,11 +91,6 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
         if (b.Length >= 12 && b.StartsWith("RIFF"u8) && b[8..12].SequenceEqual("WEBP"u8)) return "image/webp";
         return null;
     }
-
-    private static string? Limpar(string? valor) => string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
-
-    private static string? SoDigitos(string? valor) =>
-        Limpar(valor) is { } v ? new string(v.Where(char.IsAsciiDigit).ToArray()) : null;
 
     private static EmpresaDto ParaDto(Empresa e) => new(
         e.Nome, e.RazaoSocial, e.Cnpj, e.InscricaoEstadual, e.Telefone, e.Email,

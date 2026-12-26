@@ -7,24 +7,22 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 2 — Usuários e Perfil da empresa
-- **Próxima:** 3 — Cadastros base (não iniciada)
+- **Última etapa concluída:** 3 — Cadastros base
+- **Próxima:** 4 — Produtos e Estoque (não iniciada)
 - **Atualizado em:** 26/12/2026
 
 ## Etapas
 
 - [x] 1. Fundação + Login
 - [x] 2. Usuários e Perfil da empresa
-- [ ] 3. Cadastros base
+- [x] 3. Cadastros base
 - [ ] 4. Produtos e Estoque
-- [ ] 5. Frente de Caixa (PDV)
-- [ ] 6. Crediário
-- [ ] 7. Financeiro
-- [ ] 8. Dashboard, Indicadores e Metas
-- [ ] 9. Relatórios
-- [ ] 10. Etiquetas e código de barras
-- [ ] 11. Extras (opcionais)
-- [ ] 12. Deploy
+- [ ] 5. Catálogo público + WhatsApp
+- [ ] 6. Registro de vendas
+- [ ] 7. Despesas
+- [ ] 8. Dashboard
+- [ ] 9. Extras (opcionais)
+- [ ] 10. Deploy
 
 ## Regras importantes
 
@@ -50,6 +48,16 @@ e as instruções para rodar, no [README](../README.md).
 | 26/12/2026 | Logo guardada no banco, em tabela própria, até 1 MB (PNG, JPG ou WebP) | Entra no backup do banco e dispensa pasta de arquivos no servidor |
 | 26/12/2026 | CNPJ aceita o formato alfanumérico | Em vigor para novos CNPJs desde julho/2026 |
 | 26/12/2026 | Identidade visual: etiqueta de tecido costurada no menu, cor ameixa, fonte Archivo | A linha mostarda só aparece na etiqueta e na página atual; o resto fica discreto |
+| 26/12/2026 | Categoria, fornecedor e cliente são desativados, nunca excluídos | Mesma regra dos usuários: produtos, vendas e crediário vão apontar para eles |
+| 26/12/2026 | Clientes liberados a todos os perfis; fornecedores e alteração de categorias só para Admin e Gerente | O vendedor cadastra o cliente no atendimento; compras são assunto da gerência |
+| 26/12/2026 | Coluna `NomeBusca` (minúsculas, sem acentos) para pesquisar, ordenar e evitar nomes repetidos | A extensão `unaccent` do PostgreSQL exigiria criar algo além de tabelas |
+| 26/12/2026 | Catálogo público só com peças em estoque; a escolha leva ao WhatsApp Business | O sistema não vende nem recebe pagamentos: a equipe combina a venda e depois a registra |
+| 26/12/2026 | Três preços: custo, venda (catálogo) e final (venda registrada), copiados em cada item vendido | Comparar os valores e calcular o lucro sem que mudanças de preço alterem vendas antigas |
+| 26/12/2026 | Despesas entram no plano (etapa 7) | Transporte e outros gastos precisam ser descontados para chegar ao lucro líquido |
+| 26/12/2026 | PDV sai do plano; crediário, contas a pagar/receber, metas, relatórios e etiquetas viram extras | Chegar antes ao que a loja precisa: catálogo, vendas, despesas e dashboard |
+| 26/12/2026 | Preço de custo e lucro visíveis só para Admin e Gerente; o Vendedor vê o preço de venda e o final | Custos e resultados são assunto da gerência |
+| 26/12/2026 | Custo registrado por compra (Id, data, código da peça e custo unitário), sem custo médio | Saber quanto foi pago em cada reposição e calcular o lucro com o custo real |
+| 26/12/2026 | A peça vendida sai da compra mais antiga com saldo, e a equipe pode trocar | Venda rápida, com correção possível quando se sabe de qual compra a peça veio |
 
 ## Pendências e ideias
 
@@ -57,6 +65,7 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Definir um banco separado para testes, criado pelo administrador do PostgreSQL
 - [ ] Atualizar a dependência `Microsoft.Bcl.Cryptography` 10.0.2 (indireta): o build avisa de vulnerabilidade alta (NU1903, GHSA-jhxf-6qff-p2jg)
 - [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
+- [ ] Tirar "crediário" do texto da tela de login (`LoginPage.tsx`), já que virou extra
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
 - [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
 
@@ -68,6 +77,7 @@ e as instruções para rodar, no [README](../README.md).
 | API cai ao iniciar com "Failed to connect" | O PostgreSQL está parado, ou host/porta estão errados no `.env` |
 | Login diz "Muitas tentativas de login" | 5 senhas erradas bloqueiam a conta por 15 minutos |
 | "Failed executing DbCommand" na primeira execução | Inofensivo: o EF Core procura a tabela de migrations antes de criá-la |
+| `string.Normalize` não separa os acentos na API | Efeito do `InvariantGlobalization`. Use `ParaBusca()`, em `TextoExtensions` |
 
 ## Histórico
 
@@ -85,4 +95,12 @@ e as instruções para rodar, no [README](../README.md).
 - Dados da loja (só Admin altera): identificação, contato, endereço e logo; migration `Empresa` cria `Empresas` e `EmpresaLogos`
 - Layout com menu lateral (gaveta no celular); novos itens entram na lista `itens` de `components/Layout.tsx`
 - Entraram TanStack Query, React Hook Form e Zod, previstos no plano
+- Testado pela API e no navegador, em um PostgreSQL local descartável
+
+### Etapa 3 — Cadastros base (concluída em 26/12/2026)
+
+- Categorias, fornecedores e clientes: listar, pesquisar, criar, editar e desativar; migration `CadastrosBase` cria as três tabelas
+- Clientes com pesquisa por nome, CPF ou telefone e paginação no servidor (`ResultadoPaginado`)
+- Peças reutilizáveis: `EnderecoRequest`/`ComEndereco`, `CpfAttribute` e `TextoExtensions` na API; `CamposEndereco`, `ErroConsulta`, `Tabela.css` e `textosFormulario.ts` no front
+- As telas de usuários e de dados da loja passaram a usar essas peças
 - Testado pela API e no navegador, em um PostgreSQL local descartável
