@@ -15,7 +15,7 @@ import { paraNulos, paraTextos } from '../utils/textosFormulario'
 import './EmpresaPage.css'
 
 const campos = [
-  'nome', 'razaoSocial', 'cnpj', 'inscricaoEstadual', 'telefone', 'email', ...camposEndereco,
+  'nome', 'razaoSocial', 'cnpj', 'inscricaoEstadual', 'telefone', 'email', 'whatsApp', ...camposEndereco,
 ] as const satisfies readonly (keyof DadosEmpresa)[]
 
 type Formulario = Record<(typeof campos)[number], string>
@@ -66,7 +66,7 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
   })
 
   /** Aplica a pontuação quando a pessoa sai do campo. */
-  const comFormato = (campo: 'cnpj' | 'telefone', formatar: (v: string) => string) =>
+  const comFormato = (campo: 'cnpj' | 'telefone' | 'whatsApp', formatar: (v: string) => string) =>
     register(campo, { onBlur: (e) => setValue(campo, formatar(e.target.value)) })
 
   return (
@@ -103,6 +103,13 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
           {...comFormato('telefone', formatarTelefone)}
         />
         <Campo rotulo="E-mail" type="email" colunas={3} erro={errors.email?.message} {...register('email')} />
+        <Campo
+          rotulo="WhatsApp do catálogo, com DDD"
+          type="tel"
+          dica="Recebe as mensagens dos clientes e fica visível no catálogo. Vazio, o botão de WhatsApp não aparece."
+          erro={errors.whatsApp?.message}
+          {...comFormato('whatsApp', formatarTelefone)}
+        />
 
         <FormProvider {...form}>
           <CamposEndereco />

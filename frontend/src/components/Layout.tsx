@@ -59,6 +59,9 @@ export function Layout() {
               {item.texto}
             </NavLink>
           ))}
+          <a href="/catalogo" target="_blank" rel="noreferrer" onClick={fecharMenu}>
+            Ver catálogo<span className="so-leitor"> (abre em outra aba)</span>
+          </a>
         </nav>
 
         <div className="menu__conta">

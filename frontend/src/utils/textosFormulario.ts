@@ -8,6 +8,7 @@ const formatadores: Record<string, (valor: string) => string> = {
   cnpj: formatarCnpj,
   cpf: formatarCpf,
   telefone: formatarTelefone,
+  whatsApp: formatarTelefone,
   cep: formatarCep,
 }
 

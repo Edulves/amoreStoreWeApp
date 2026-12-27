@@ -1,6 +1,7 @@
 using Loja.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Loja.Api.Controllers;
 
@@ -8,6 +9,7 @@ namespace Loja.Api.Controllers;
 [ApiController]
 [Route("api/fotos/{id:guid}")]
 [AllowAnonymous]
+[EnableRateLimiting("fotos")]
 public class FotosController(IProdutoService produtoService) : ControllerBase
 {
     [HttpGet]

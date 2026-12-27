@@ -29,6 +29,7 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
         empresa.InscricaoEstadual = request.InscricaoEstadual.Limpar();
         empresa.Telefone = request.Telefone.SoDigitos();
         empresa.Email = request.Email.Limpar()?.ToLowerInvariant();
+        empresa.WhatsApp = request.WhatsApp.SoDigitos();
         empresa.Cep = request.Cep.SoDigitos();
         empresa.Logradouro = request.Logradouro.Limpar();
         empresa.Numero = request.Numero.Limpar();
@@ -84,7 +85,11 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
     }
 
     private static EmpresaDto ParaDto(Empresa e) => new(
-        e.Nome, e.RazaoSocial, e.Cnpj, e.InscricaoEstadual, e.Telefone, e.Email,
+        e.Nome, e.RazaoSocial, e.Cnpj, e.InscricaoEstadual, e.Telefone, e.Email, e.WhatsApp,
         e.Cep, e.Logradouro, e.Numero, e.Complemento, e.Bairro, e.Cidade, e.Uf,
-        e.LogoAtualizadaEm is { } em ? $"/api/empresa/logo?v={new DateTimeOffset(em).ToUnixTimeMilliseconds()}" : null);
+        MontarLogoUrl(e));
+
+    /// <summary>Endereço público da logo; muda a cada troca, para o navegador não usar a antiga.</summary>
+    public static string? MontarLogoUrl(Empresa e) =>
+        e.LogoAtualizadaEm is { } em ? $"/api/empresa/logo?v={new DateTimeOffset(em).ToUnixTimeMilliseconds()}" : null;
 }

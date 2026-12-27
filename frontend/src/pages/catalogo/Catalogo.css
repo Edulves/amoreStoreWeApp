@@ -1,0 +1,283 @@
+.catalogo {
+  min-height: 100vh;
+}
+
+.catalogo__topo {
+  display: flex;
+  justify-content: center;
+  padding: 18px 20px;
+  background: var(--cor-primaria-escura);
+}
+
+.catalogo__topo a {
+  width: min(280px, 100%);
+  min-height: 92px;
+  text-decoration: none;
+}
+
+.catalogo__topo a:focus-visible {
+  outline-color: var(--cor-linha);
+}
+
+.catalogo__conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.catalogo__filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin-bottom: 28px;
+}
+
+/* O campo define a própria largura para a grade dos formulários; aqui ocupa uma coluna */
+.catalogo__filtros > .campo {
+  grid-column: auto !important;
+}
+
+.catalogo__vazio {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.catalogo__vazio h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.catalogo__vazio p {
+  margin: 8px 0 20px;
+  color: var(--cor-texto-suave);
+}
+
+.catalogo__voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0 8px;
+  font-weight: 600;
+}
+
+/* Lista de peças */
+
+.vitrine {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vitrine a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vitrine img,
+.sem-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #ebe6ee;
+}
+
+.sem-foto {
+  display: grid;
+  place-items: center;
+  color: var(--cor-texto-suave);
+}
+
+.vitrine__nome {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.vitrine a:hover .vitrine__nome {
+  text-decoration: underline;
+}
+
+.vitrine__preco {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Página da peça */
+
+.peca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.peca__foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain; /* aqui a peça aparece inteira, sem corte */
+  border-radius: 4px;
+  background: #ebe6ee;
+}
+
+.peca__miniaturas {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.peca__miniaturas button {
+  flex: 0 1 72px;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.peca__miniaturas button[aria-pressed='true'] {
+  border-color: var(--cor-primaria);
+}
+
+.peca__miniaturas img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.peca h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.peca__preco {
+  margin: 8px 0 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.peca__acao {
+  margin: 28px 0;
+}
+
+.peca__acao .botao {
+  width: 100%;
+  min-height: 50px;
+}
+
+.peca__descricao {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.peca__codigo {
+  color: var(--cor-texto-suave);
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+.opcoes legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.opcoes label {
+  position: relative;
+}
+
+/* O rádio continua ali para o teclado e o leitor de tela; quem aparece é o texto */
+.opcoes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcoes span {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.opcoes input:checked + span {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.opcoes input:focus-visible + span {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.opcoes__fora span {
+  border-style: dashed;
+  color: var(--cor-texto-suave);
+  background: transparent;
+}
+
+@media (max-width: 760px) {
+  .catalogo__conteudo {
+    padding: 20px 16px 48px;
+  }
+
+  .catalogo__filtros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalogo__filtros > .campo:first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .vitrine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .peca {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .catalogo__voltar {
+    margin-top: -8px;
+  }
+
+  /* Nome e preço aparecem sem precisar rolar a tela */
+  .peca__foto {
+    max-height: 46vh;
+  }
+}

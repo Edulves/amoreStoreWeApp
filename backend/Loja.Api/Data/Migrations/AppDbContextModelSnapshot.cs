@@ -271,6 +271,10 @@ namespace Loja.Api.Data.Migrations
                         .HasMaxLength(2)
                         .HasColumnType("character varying(2)");
 
+                    b.Property<string>("WhatsApp")
+                        .HasMaxLength(11)
+                        .HasColumnType("character varying(11)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Empresas", (string)null);

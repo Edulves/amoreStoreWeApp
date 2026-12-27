@@ -17,6 +17,7 @@ public class EmpresaConfiguration : IEntityTypeConfiguration<Empresa>
         b.Property(e => e.InscricaoEstadual).HasMaxLength(20);
         b.Property(e => e.Telefone).HasMaxLength(11);
         b.Property(e => e.Email).HasMaxLength(180);
+        b.Property(e => e.WhatsApp).HasMaxLength(11);
         b.Property(e => e.Cep).HasMaxLength(8);
         b.Property(e => e.Logradouro).HasMaxLength(160);
         b.Property(e => e.Numero).HasMaxLength(20);

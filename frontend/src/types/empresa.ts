@@ -7,6 +7,8 @@ export interface DadosEmpresa extends Endereco {
   inscricaoEstadual: string | null
   telefone: string | null
   email: string | null
+  /** Número que atende o catálogo. Vazio esconde o botão de conversa. */
+  whatsApp: string | null
 }
 
 /** Nome vazio indica que os dados da loja ainda não foram preenchidos. */

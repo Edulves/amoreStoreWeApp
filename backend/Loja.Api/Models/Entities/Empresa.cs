@@ -15,6 +15,9 @@ public class Empresa
     public string? Telefone { get; set; }
     public string? Email { get; set; }
 
+    /// <summary>Número que atende os clientes do catálogo: DDD e número, só dígitos. É público.</summary>
+    public string? WhatsApp { get; set; }
+
     public string? Cep { get; set; }
     public string? Logradouro { get; set; }
     public string? Numero { get; set; }

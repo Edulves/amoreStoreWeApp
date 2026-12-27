@@ -41,6 +41,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProdutoRepository, ProdutoRepository>();
         services.AddScoped<ICompraRepository, CompraRepository>();
         services.AddScoped<IEstoqueRepository, EstoqueRepository>();
+        services.AddScoped<ICatalogoRepository, CatalogoRepository>();
 
         // Services
         services.AddScoped<IAuthService, AuthService>();
@@ -52,6 +53,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProdutoService, ProdutoService>();
         services.AddScoped<ICompraService, CompraService>();
         services.AddScoped<IEstoqueService, EstoqueService>();
+        services.AddScoped<ICatalogoService, CatalogoService>();
         services.AddSingleton<ITokenService, TokenService>();
         services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
@@ -92,13 +94,18 @@ public static class ServiceCollectionExtensions
 
         services.AddAuthorization();
 
-        // Limita tentativas nos endpoints de autenticação: 10 por minuto por IP
+        // Limites por minuto e por IP: tentativas de login e consultas dos endpoints públicos
         services.AddRateLimiter(o =>
         {
             o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-            o.AddPolicy("auth", ctx => RateLimitPartition.GetFixedWindowLimiter(
-                ctx.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
-                _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+            LimitarPorIp("auth", 10);
+            LimitarPorIp("catalogo", 120);
+            LimitarPorIp("fotos", 600); // cada página do catálogo abre várias fotos de uma vez
+
+            void LimitarPorIp(string politica, int porMinuto) =>
+                o.AddPolicy(politica, ctx => RateLimitPartition.GetFixedWindowLimiter(
+                    ctx.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
+                    _ => new FixedWindowRateLimiterOptions { PermitLimit = porMinuto, Window = TimeSpan.FromMinutes(1) }));
         });
 
         return services;

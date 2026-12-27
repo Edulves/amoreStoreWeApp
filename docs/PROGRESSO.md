@@ -7,9 +7,9 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 4 — Produtos e Estoque
-- **Próxima:** 5 — Catálogo público + WhatsApp (não iniciada)
-- **Atualizado em:** 26/12/2026
+- **Última etapa concluída:** 5 — Catálogo público + WhatsApp
+- **Próxima:** 6 — Registro de vendas (não iniciada)
+- **Atualizado em:** 27/12/2026
 
 ## Etapas
 
@@ -17,7 +17,7 @@ e as instruções para rodar, no [README](../README.md).
 - [x] 2. Usuários e Perfil da empresa
 - [x] 3. Cadastros base
 - [x] 4. Produtos e Estoque
-- [ ] 5. Catálogo público + WhatsApp
+- [x] 5. Catálogo público + WhatsApp
 - [ ] 6. Registro de vendas
 - [ ] 7. Despesas
 - [ ] 8. Dashboard
@@ -64,6 +64,10 @@ e as instruções para rodar, no [README](../README.md).
 | 26/12/2026 | URL da foto é pública, com id aleatório | A tag `img` não envia o token e o catálogo não tem login |
 | 26/12/2026 | Um preço de venda por produto; tamanhos e cores em texto livre, com sugestões | Cadastro mais rápido, sem telas extras |
 | 26/12/2026 | Combinação de tamanho e cor pode ser removida só se nunca passou pelo estoque; depois, é desativada | Corrigir erros de digitação sem perder histórico |
+| 27/12/2026 | Uma peça por mensagem de WhatsApp, sem lista de escolhidas | Mais simples para o cliente; a conversa continua com a equipe |
+| 27/12/2026 | WhatsApp do catálogo em campo próprio, separado do telefone da loja | O número é público e pode ser outro; vazio, o botão não aparece |
+| 27/12/2026 | A regra do que é público fica só em `CatalogoRepository.Disponiveis` | Uma consulta nova não mostra por engano peça oculta, desativada ou sem estoque |
+| 27/12/2026 | Catálogo e telas da equipe carregados em separado (`Catalogo.tsx` e `AreaEquipe.tsx`) | O cliente baixa menos e nem tenta renovar sessão |
 
 ## Pendências e ideias
 
@@ -75,6 +79,8 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
 - [ ] Tirar "crediário" do texto da tela de login (`LoginPage.tsx`), já que virou extra
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
+- [ ] No deploy: configurar `ForwardedHeaders`; atrás de um proxy, todos teriam o mesmo IP e dividiriam os limites de requisições
+- [ ] No deploy: prévia com foto ao enviar o link da peça no WhatsApp (as meta tags precisam vir prontas do servidor)
 - [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
 
 ## Problemas conhecidos
@@ -122,3 +128,11 @@ e as instruções para rodar, no [README](../README.md).
 - Peças reutilizáveis: `Imagem`, `DinheiroAttribute` e `Palavras()` na API; `Paginacao`, `BuscarPeca`, `opcoesCadastro` e os formatadores de dinheiro no front
 - Gravações simultâneas que o banco recusa agora respondem 409, em vez de erro 500
 - Testado pela API e no navegador, em um PostgreSQL local descartável
+
+### Etapa 5 — Catálogo público + WhatsApp (concluída em 27/12/2026)
+
+- `/catalogo`, sem login: pesquisa e filtros por categoria, tamanho e cor, guardados no endereço da página
+- `/catalogo/{codigo}`: fotos, preço e só os tamanhos e cores em estoque; o botão abre o WhatsApp com a mensagem pronta; peça esgotada tem aviso próprio
+- API pública em `/api/catalogo`, com DTOs próprios e limite por IP: 120 consultas e 600 fotos por minuto
+- Dados da loja ganhou o WhatsApp do catálogo (migration `WhatsAppCatalogo`, uma coluna em `Empresas`); o menu ganhou "Ver catálogo"
+- Testado pela API e no navegador, em um PostgreSQL local descartável; o link do WhatsApp foi conferido, sem enviar mensagem

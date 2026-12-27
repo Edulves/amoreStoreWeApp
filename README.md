@@ -97,6 +97,19 @@ Não há exclusão: os registros são desativados com `"ativo": false`.
 | `GET /api/estoque/{variacaoId}/compras`, `GET /api/estoque/{variacaoId}/movimentacoes` | Admin, Gerente | Saldo por compra e histórico |
 | `POST /api/estoque/ajustes` | Admin, Gerente | Registra perda, defeito ou contagem |
 
+## Catálogo público (etapa 5)
+
+Página dos clientes: http://localhost:5173/catalogo. O número que recebe as mensagens é o "WhatsApp do catálogo", em Dados da loja.
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/catalogo/loja` | público | Nome, cidade, logo e WhatsApp da loja |
+| `GET /api/catalogo/filtros` | público | Categorias, tamanhos e cores com peças disponíveis |
+| `GET /api/catalogo/produtos?busca=&categoriaId=&tamanho=&cor=&pagina=1` | público | Peças disponíveis, das mais novas para as mais antigas |
+| `GET /api/catalogo/produtos/{codigo}` | público | Peça com fotos e combinações em estoque; 404 se não houver mais |
+
+Só aparecem produtos ativos, marcados "Exibir no catálogo" e com estoque. Limites por IP: 120 consultas e 600 fotos por minuto.
+
 ## Migrations
 
 Nova migration:
