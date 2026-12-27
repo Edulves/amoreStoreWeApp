@@ -136,6 +136,14 @@ passar do que resta em uma compra, o item é dividido entre as compras.
 
 A compra de peças não é despesa: o custo delas já é descontado no lucro de cada venda.
 
+## Dashboard (etapa 8)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/dashboard?de=&ate=` | Todos | Resultados de um período de até 5 anos, sem as vendas canceladas: totais, evolução por dia, semana ou mês, 5 produtos mais vendidos e despesas por categoria |
+
+Custo, lucros e despesas vão nulos para o Vendedor.
+
 ## Migrations
 
 Nova migration:

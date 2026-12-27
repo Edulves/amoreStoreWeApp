@@ -29,11 +29,11 @@ export const formatarDataHora = (iso: string) => dataHora.format(new Date(iso))
 /** Data sem hora (AAAA-MM-DD). Não passa por Date, que mudaria o dia conforme o fuso horário. */
 export const formatarData = (data: string) => data.split('-').reverse().join('/')
 
-/** Hoje no fuso do aparelho, no formato AAAA-MM-DD dos campos de data. */
-export function hoje(): string {
-  const d = new Date()
-  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')
-}
+/** Data no fuso do aparelho, no formato AAAA-MM-DD dos campos de data. */
+export const dataParaCampo = (d: Date) =>
+  [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')
+
+export const hoje = () => dataParaCampo(new Date())
 
 const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })

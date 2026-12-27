@@ -7,8 +7,8 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 7 — Despesas
-- **Próxima:** 8 — Dashboard (não iniciada)
+- **Última etapa concluída:** 8 — Dashboard
+- **Próxima:** 9 — Extras (opcionais) ou 10 — Deploy
 - **Atualizado em:** 27/12/2026
 
 ## Etapas
@@ -20,7 +20,7 @@ e as instruções para rodar, no [README](../README.md).
 - [x] 5. Catálogo público + WhatsApp
 - [x] 6. Registro de vendas
 - [x] 7. Despesas
-- [ ] 8. Dashboard
+- [x] 8. Dashboard
 - [ ] 9. Extras (opcionais)
 - [ ] 10. Deploy
 
@@ -81,6 +81,9 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | Compra de peças não entra em despesas | O custo da peça já é descontado no lucro da venda; contaria duas vezes |
 | 27/12/2026 | Categorias de despesas em cadastro próprio, com a mesma tela das de produtos | São assuntos diferentes; misturadas, apareceriam no produto e no catálogo |
 | 27/12/2026 | Só despesas já ocorridas (data até hoje) | Contas a vencer são o extra "contas a pagar" |
+| 27/12/2026 | O dashboard é a página inicial de todos; o Vendedor vê só faturamento, vendas e mais vendidos | Custos e resultados são assunto da gerência |
+| 27/12/2026 | Venda cancelada sai do resultado do dia em que foi feita, e não do dia do cancelamento | O período mostra o que de fato foi vendido; um mês já fechado pode mudar |
+| 27/12/2026 | O gráfico agrupa por dia (até 45 dias), semana (até 200) ou mês; a semana começa na segunda-feira | Poucas colunas, que cabem no celular |
 
 ## Pendências e ideias
 
@@ -169,3 +172,11 @@ e as instruções para rodar, no [README](../README.md).
 - Migration `Despesas` cria `Despesas` e `CategoriasDespesa`
 - Peças reutilizáveis: `TelaCategorias` e `useCategorias(tipo)` atendem produtos e despesas; `filtros--periodo` (antes `filtros--vendas`) foi para `Tabela.css`
 - Testado pela API e no navegador, em computador e celular, em um PostgreSQL local descartável
+
+### Etapa 8 — Dashboard (concluída em 27/12/2026)
+
+- Página inicial com períodos prontos (hoje, semana, mês, mês passado, ano) ou duas datas, guardados no endereço da página
+- Do faturamento ao lucro líquido em barras (custo e despesas descontados), faturamento ao longo do período com tabela, mais vendidos e despesas por categoria
+- `GET /api/dashboard`, sem migration: tudo é somado na hora; a regra do que conta como vendido fica só em `DashboardRepository.Vendidos`
+- Gráficos em HTML e CSS, sem biblioteca; peças reutilizáveis: `utils/periodos.ts` e `SeletorPeriodo`
+- Testado pela API (totais conferidos com contas à parte) e no navegador, em computador e celular, em um PostgreSQL local descartável
