@@ -9,6 +9,9 @@ import './Layout.css'
 /** Itens do menu. As próximas etapas acrescentam os seus aqui. */
 const itens: { para: string; texto: string; perfis?: Perfil[] }[] = [
   { para: '/', texto: 'Início' },
+  { para: '/produtos', texto: 'Produtos' },
+  { para: '/estoque', texto: 'Estoque' },
+  { para: '/compras', texto: 'Compras', perfis: ['Admin', 'Gerente'] },
   { para: '/clientes', texto: 'Clientes' },
   { para: '/fornecedores', texto: 'Fornecedores', perfis: ['Admin', 'Gerente'] },
   { para: '/categorias', texto: 'Categorias', perfis: ['Admin', 'Gerente'] },

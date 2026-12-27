@@ -12,6 +12,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Categoria> Categorias => Set<Categoria>();
     public DbSet<Fornecedor> Fornecedores => Set<Fornecedor>();
     public DbSet<Cliente> Clientes => Set<Cliente>();
+    public DbSet<Produto> Produtos => Set<Produto>();
+    public DbSet<ProdutoVariacao> ProdutoVariacoes => Set<ProdutoVariacao>();
+    public DbSet<ProdutoFoto> ProdutoFotos => Set<ProdutoFoto>();
+    public DbSet<Compra> Compras => Set<Compra>();
+    public DbSet<CompraItem> CompraItens => Set<CompraItem>();
+    public DbSet<MovimentacaoEstoque> MovimentacoesEstoque => Set<MovimentacaoEstoque>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -28,4 +28,8 @@ public static class TextoExtensions
         var palavras = new string(letras.ToArray()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         return string.Join(' ', palavras);
     }
+
+    /// <summary>Separa a pesquisa em palavras já no formato de <see cref="ParaBusca"/>.</summary>
+    public static string[] Palavras(this string? busca) =>
+        (busca ?? "").ParaBusca().Split(' ', StringSplitOptions.RemoveEmptyEntries);
 }

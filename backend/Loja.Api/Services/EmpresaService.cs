@@ -52,7 +52,7 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
         if (conteudo.Length > TamanhoMaximoLogo)
             throw new RegraNegocioException("A logo deve ter no máximo 1 MB.");
 
-        var tipo = IdentificarImagem(conteudo)
+        var tipo = Imagem.IdentificarTipo(conteudo)
             ?? throw new RegraNegocioException("A logo deve ser uma imagem PNG, JPG ou WebP.");
 
         var empresa = await empresas.ObterAsync()
@@ -81,15 +81,6 @@ public class EmpresaService(IEmpresaRepository empresas) : IEmpresaService
         empresa.LogoAtualizadaEm = null;
         await empresas.SalvarAsync();
         return ParaDto(empresa);
-    }
-
-    /// <summary>Confere os primeiros bytes: a extensão e o tipo informados pelo navegador podem ser falsos.</summary>
-    private static string? IdentificarImagem(ReadOnlySpan<byte> b)
-    {
-        if (b.StartsWith((ReadOnlySpan<byte>)[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) return "image/png";
-        if (b.StartsWith((ReadOnlySpan<byte>)[0xFF, 0xD8, 0xFF])) return "image/jpeg";
-        if (b.Length >= 12 && b.StartsWith("RIFF"u8) && b[8..12].SequenceEqual("WEBP"u8)) return "image/webp";
-        return null;
     }
 
     private static EmpresaDto ParaDto(Empresa e) => new(

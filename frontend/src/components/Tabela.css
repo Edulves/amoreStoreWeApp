@@ -87,3 +87,112 @@
   margin: 0 auto 0 0;
   color: var(--cor-texto-suave);
 }
+
+/* Vários filtros lado a lado: o primeiro é a pesquisa */
+
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* O campo define a própria largura para a grade dos formulários; aqui ocupa uma coluna */
+.filtros > .campo,
+.grade > .campo {
+  grid-column: auto !important;
+}
+
+.tabela th.tabela__valor,
+.tabela td.tabela__valor {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabela com campos de digitação. Em telas estreitas, cada linha vira um bloco com o nome de cada campo. */
+
+.tabela--campos th,
+.tabela--campos td {
+  padding: 8px;
+}
+
+.tabela--campos input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.tabela--campos input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-primaria);
+}
+
+.tabela--campos input[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.tabela--campos tfoot td {
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtros > .campo:first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .tabela--campos,
+  .tabela--campos tbody,
+  .tabela--campos tfoot {
+    display: block;
+  }
+
+  .tabela--campos thead {
+    display: none;
+  }
+
+  .tabela--campos tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 14px;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .tabela--campos tbody td,
+  .tabela--campos tbody td:last-child,
+  .tabela--campos tfoot td {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .tabela.tabela--campos td.tabela__valor {
+    text-align: left;
+  }
+
+  .tabela--campos td[data-rotulo]::before {
+    content: attr(data-rotulo);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  .tabela--campos td.tabela__linha-toda {
+    grid-column: 1 / -1;
+  }
+}

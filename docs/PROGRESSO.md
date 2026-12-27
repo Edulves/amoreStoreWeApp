@@ -7,8 +7,8 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 3 — Cadastros base
-- **Próxima:** 4 — Produtos e Estoque (não iniciada)
+- **Última etapa concluída:** 4 — Produtos e Estoque
+- **Próxima:** 5 — Catálogo público + WhatsApp (não iniciada)
 - **Atualizado em:** 26/12/2026
 
 ## Etapas
@@ -16,7 +16,7 @@ e as instruções para rodar, no [README](../README.md).
 - [x] 1. Fundação + Login
 - [x] 2. Usuários e Perfil da empresa
 - [x] 3. Cadastros base
-- [ ] 4. Produtos e Estoque
+- [x] 4. Produtos e Estoque
 - [ ] 5. Catálogo público + WhatsApp
 - [ ] 6. Registro de vendas
 - [ ] 7. Despesas
@@ -58,6 +58,12 @@ e as instruções para rodar, no [README](../README.md).
 | 26/12/2026 | Preço de custo e lucro visíveis só para Admin e Gerente; o Vendedor vê o preço de venda e o final | Custos e resultados são assunto da gerência |
 | 26/12/2026 | Custo registrado por compra (Id, data, código da peça e custo unitário), sem custo médio | Saber quanto foi pago em cada reposição e calcular o lucro com o custo real |
 | 26/12/2026 | A peça vendida sai da compra mais antiga com saldo, e a equipe pode trocar | Venda rápida, com correção possível quando se sabe de qual compra a peça veio |
+| 26/12/2026 | Estoque calculado pela soma do que resta em cada compra, sem campo próprio | Dois números para a mesma coisa acabariam diferentes |
+| 26/12/2026 | Peça só volta ao estoque em uma compra de onde saiu; peça a mais exige compra nova | Toda peça em estoque tem um custo real |
+| 26/12/2026 | Fotos no banco (até 5 por produto), reduzidas a 1200 px e com miniatura feita no navegador | Mesmo backup dos dados; a API não precisa de biblioteca de imagens |
+| 26/12/2026 | URL da foto é pública, com id aleatório | A tag `img` não envia o token e o catálogo não tem login |
+| 26/12/2026 | Um preço de venda por produto; tamanhos e cores em texto livre, com sugestões | Cadastro mais rápido, sem telas extras |
+| 26/12/2026 | Combinação de tamanho e cor pode ser removida só se nunca passou pelo estoque; depois, é desativada | Corrigir erros de digitação sem perder histórico |
 
 ## Pendências e ideias
 
@@ -65,6 +71,8 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Definir um banco separado para testes, criado pelo administrador do PostgreSQL
 - [ ] Atualizar a dependência `Microsoft.Bcl.Cryptography` 10.0.2 (indireta): o build avisa de vulnerabilidade alta (NU1903, GHSA-jhxf-6qff-p2jg)
 - [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
+- [ ] Etapa 6: mostrar ao Vendedor o Id e a data da compra de origem (hoje `GET /api/estoque/{id}/compras` é só de Admin e Gerente)
+- [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
 - [ ] Tirar "crediário" do texto da tela de login (`LoginPage.tsx`), já que virou extra
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
 - [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
@@ -103,4 +111,14 @@ e as instruções para rodar, no [README](../README.md).
 - Clientes com pesquisa por nome, CPF ou telefone e paginação no servidor (`ResultadoPaginado`)
 - Peças reutilizáveis: `EnderecoRequest`/`ComEndereco`, `CpfAttribute` e `TextoExtensions` na API; `CamposEndereco`, `ErroConsulta`, `Tabela.css` e `textosFormulario.ts` no front
 - As telas de usuários e de dados da loja passaram a usar essas peças
+- Testado pela API e no navegador, em um PostgreSQL local descartável
+
+### Etapa 4 — Produtos e Estoque (concluída em 26/12/2026)
+
+- Produtos com código e SKU automáticos, grade de tamanho e cor, código de barras e fotos com capa; o Vendedor só consulta
+- Compras com data, fornecedor opcional e custo por peça; a correção respeita o que já saiu do estoque
+- Estoque por tamanho e cor, ajustes (perda, defeito e contagem) e histórico; a saída usa a compra mais antiga ou a escolhida
+- Migration `ProdutosEstoque` cria seis tabelas; a coluna de sistema `xmin` impede duas baixas da mesma peça ao mesmo tempo
+- Peças reutilizáveis: `Imagem`, `DinheiroAttribute` e `Palavras()` na API; `Paginacao`, `BuscarPeca`, `opcoesCadastro` e os formatadores de dinheiro no front
+- Gravações simultâneas que o banco recusa agora respondem 409, em vez de erro 500
 - Testado pela API e no navegador, em um PostgreSQL local descartável

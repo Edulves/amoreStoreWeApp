@@ -80,6 +80,23 @@ por IP nos endpoints de login/refresh, detecção de reuso de refresh token (enc
 
 Não há exclusão: os registros são desativados com `"ativo": false`.
 
+## Produtos e estoque (etapa 4)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/produtos?busca=&categoriaId=&estoque=Todos&pagina=1` | autenticado | Pesquisa produtos (`estoque`: `Todos`, `ComEstoque` ou `SemEstoque`) |
+| `GET /api/produtos/{id}` | autenticado | Produto com grade e fotos; o fornecedor vai nulo para o Vendedor |
+| `POST /api/produtos`, `PUT /api/produtos/{id}` | Admin, Gerente | Cria ou altera produto e grade |
+| `GET /api/produtos/sugestoes-grade` | Admin, Gerente | Tamanhos e cores já usados |
+| `POST /api/produtos/{id}/fotos` | Admin, Gerente | Envia foto (campos `arquivo`, até 1 MB, e `miniatura`, até 150 KB) |
+| `PUT /api/produtos/{id}/fotos/ordem`, `DELETE /api/produtos/{id}/fotos/{fotoId}` | Admin, Gerente | Ordena (a primeira é a capa) ou remove fotos |
+| `GET /api/fotos/{id}`, `GET /api/fotos/{id}/miniatura` | público | Imagem da foto |
+| `GET /api/compras`, `GET /api/compras/{id}` | Admin, Gerente | Consulta compras, com custo |
+| `POST /api/compras`, `PUT /api/compras/{id}` | Admin, Gerente | Registra ou corrige compra e atualiza o estoque |
+| `GET /api/estoque?busca=&estoque=Todos&somenteAtivas=false&pagina=1` | autenticado | Estoque por tamanho e cor |
+| `GET /api/estoque/{variacaoId}/compras`, `GET /api/estoque/{variacaoId}/movimentacoes` | Admin, Gerente | Saldo por compra e histórico |
+| `POST /api/estoque/ajustes` | Admin, Gerente | Registra perda, defeito ou contagem |
+
 ## Migrations
 
 Nova migration:

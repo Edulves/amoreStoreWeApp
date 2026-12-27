@@ -87,9 +87,10 @@ frontend/src/
 - **Empresa** (perfil da loja: nome, CNPJ, endereço, logo, número do WhatsApp do catálogo)
 - **Categoria**, **Fornecedor**
 - **Produto** (nome, código, categoria, fornecedor, preço de venda, fotos, exibir no catálogo)
-- **ProdutoVariacao** (grade: tamanho × cor, SKU, código de barras, estoque)
+- **ProdutoVariacao** (grade: tamanho × cor, SKU, código de barras; o estoque é a soma do que resta nas compras)
+- **ProdutoFoto** (imagem, miniatura e ordem; a primeira é a capa)
 - **Compra** (Id, data, fornecedor) e **CompraItem** (variação, quantidade comprada, quantidade restante, custo unitário)
-- **MovimentacaoEstoque** (entrada, saída, ajuste, venda, devolução)
+- **MovimentacaoEstoque** (compra, correção de compra, perda, defeito, contagem; na etapa 6, venda e devolução)
 - **Cliente**
 - **Venda** (data, cliente opcional, usuário que registrou, situação) e **VendaItem** (variação, item da compra de origem, quantidade, preço de custo, preço de venda e preço final)
 - **Despesa** (descrição, data, valor) e **CategoriaDespesa** (transporte, embalagem, aluguel etc.)

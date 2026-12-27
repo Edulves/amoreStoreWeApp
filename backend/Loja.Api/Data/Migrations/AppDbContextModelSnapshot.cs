@@ -132,6 +132,84 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("Clientes", (string)null);
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.Compra", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("FornecedorId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Data");
+
+                    b.HasIndex("FornecedorId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Compras", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.CompraItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompraId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("CustoUnitario")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuantidadeRestante")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VariacaoId")
+                        .HasColumnType("integer");
+
+                    b.Property<uint>("Versao")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VariacaoId");
+
+                    b.HasIndex("CompraId", "VariacaoId")
+                        .IsUnique();
+
+                    b.ToTable("CompraItens", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CompraItens_Restante", "\"QuantidadeRestante\" >= 0 AND \"QuantidadeRestante\" <= \"Quantidade\"");
+                        });
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.Empresa", b =>
                 {
                     b.Property<int>("Id")
@@ -301,6 +379,207 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("Fornecedores", (string)null);
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.MovimentacaoEstoque", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CompraItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VariacaoId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompraItemId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("VariacaoId");
+
+                    b.ToTable("MovimentacoesEstoque", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Produto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descricao")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<bool>("ExibirNoCatalogo")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("FornecedorId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<string>("NomeBusca")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<decimal>("PrecoVenda")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.HasIndex("FornecedorId");
+
+                    b.HasIndex("NomeBusca");
+
+                    b.ToTable("Produtos", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoFoto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Ordem")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProdutoId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProdutoId");
+
+                    b.ToTable("ProdutoFotos", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoFotoArquivo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte[]>("Conteudo")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<byte[]>("Miniatura")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("TipoConteudo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("TipoMiniatura")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProdutoFotos", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoVariacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Chave")
+                        .IsRequired()
+                        .HasMaxLength(61)
+                        .HasColumnType("character varying(61)");
+
+                    b.Property<string>("CodigoBarras")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Cor")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<int>("ProdutoId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Sku")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<string>("Tamanho")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodigoBarras")
+                        .IsUnique();
+
+                    b.HasIndex("Sku")
+                        .IsUnique();
+
+                    b.HasIndex("ProdutoId", "Chave")
+                        .IsUnique();
+
+                    b.ToTable("ProdutoVariacoes", (string)null);
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -386,6 +665,43 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.Compra", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Fornecedor", "Fornecedor")
+                        .WithMany()
+                        .HasForeignKey("FornecedorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Loja.Api.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Fornecedor");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.CompraItem", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Compra", "Compra")
+                        .WithMany("Itens")
+                        .HasForeignKey("CompraId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.ProdutoVariacao", "Variacao")
+                        .WithMany("ItensCompra")
+                        .HasForeignKey("VariacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Compra");
+
+                    b.Navigation("Variacao");
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.EmpresaLogo", b =>
                 {
                     b.HasOne("Loja.Api.Models.Entities.Empresa", null)
@@ -393,6 +709,79 @@ namespace Loja.Api.Data.Migrations
                         .HasForeignKey("Loja.Api.Models.Entities.EmpresaLogo", "EmpresaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.MovimentacaoEstoque", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.CompraItem", "CompraItem")
+                        .WithMany()
+                        .HasForeignKey("CompraItemId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Loja.Api.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.ProdutoVariacao", "Variacao")
+                        .WithMany()
+                        .HasForeignKey("VariacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CompraItem");
+
+                    b.Navigation("Usuario");
+
+                    b.Navigation("Variacao");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Produto", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.Fornecedor", "Fornecedor")
+                        .WithMany()
+                        .HasForeignKey("FornecedorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Fornecedor");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoFoto", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Produto", null)
+                        .WithMany("Fotos")
+                        .HasForeignKey("ProdutoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoFotoArquivo", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.ProdutoFoto", null)
+                        .WithOne("Arquivo")
+                        .HasForeignKey("Loja.Api.Models.Entities.ProdutoFotoArquivo", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoVariacao", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Produto", "Produto")
+                        .WithMany("Variacoes")
+                        .HasForeignKey("ProdutoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Produto");
                 });
 
             modelBuilder.Entity("Loja.Api.Models.Entities.RefreshToken", b =>
@@ -404,6 +793,29 @@ namespace Loja.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Compra", b =>
+                {
+                    b.Navigation("Itens");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Produto", b =>
+                {
+                    b.Navigation("Fotos");
+
+                    b.Navigation("Variacoes");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoFoto", b =>
+                {
+                    b.Navigation("Arquivo")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.ProdutoVariacao", b =>
+                {
+                    b.Navigation("ItensCompra");
                 });
 
             modelBuilder.Entity("Loja.Api.Models.Entities.Usuario", b =>

@@ -38,6 +38,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICategoriaRepository, CategoriaRepository>();
         services.AddScoped<IFornecedorRepository, FornecedorRepository>();
         services.AddScoped<IClienteRepository, ClienteRepository>();
+        services.AddScoped<IProdutoRepository, ProdutoRepository>();
+        services.AddScoped<ICompraRepository, CompraRepository>();
+        services.AddScoped<IEstoqueRepository, EstoqueRepository>();
 
         // Services
         services.AddScoped<IAuthService, AuthService>();
@@ -46,6 +49,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICategoriaService, CategoriaService>();
         services.AddScoped<IFornecedorService, FornecedorService>();
         services.AddScoped<IClienteService, ClienteService>();
+        services.AddScoped<IProdutoService, ProdutoService>();
+        services.AddScoped<ICompraService, CompraService>();
+        services.AddScoped<IEstoqueService, EstoqueService>();
         services.AddSingleton<ITokenService, TokenService>();
         services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 

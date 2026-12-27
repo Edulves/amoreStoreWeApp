@@ -3,6 +3,7 @@ import { Campo } from '../components/Campo'
 import { FormularioCliente } from '../components/clientes/FormularioCliente'
 import { ErroConsulta } from '../components/ErroConsulta'
 import { Pagina } from '../components/Pagina'
+import { Paginacao } from '../components/Paginacao'
 import { Painel } from '../components/Painel'
 import { useClientes } from '../hooks/useClientes'
 import { useValorAdiado } from '../hooks/useValorAdiado'
@@ -18,7 +19,6 @@ export default function ClientesPage() {
   const [painel, setPainel] = useState<Cliente | 'novo' | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const emEdicao = painel === 'novo' || painel === null ? undefined : painel
-  const paginas = data ? Math.ceil(data.total / data.tamanhoPagina) : 0
 
   function abrir(novo: Cliente | 'novo') {
     setAviso(null)
@@ -105,29 +105,7 @@ export default function ClientesPage() {
             </tbody>
           </table>
 
-          {paginas > 1 && (
-            <nav className="paginacao" aria-label="Páginas de clientes">
-              <p role="status">
-                Página {data.pagina} de {paginas} ({data.total} clientes)
-              </p>
-              <button
-                type="button"
-                className="botao botao--secundario"
-                disabled={pagina <= 1}
-                onClick={() => setPagina(pagina - 1)}
-              >
-                Anterior
-              </button>
-              <button
-                type="button"
-                className="botao botao--secundario"
-                disabled={pagina >= paginas}
-                onClick={() => setPagina(pagina + 1)}
-              >
-                Próxima
-              </button>
-            </nav>
-          )}
+          <Paginacao dados={data} nomes={['cliente', 'clientes']} aoMudar={setPagina} />
         </>
       )}
 
