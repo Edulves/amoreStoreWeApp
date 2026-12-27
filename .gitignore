@@ -10,3 +10,8 @@ obj/
 .env
 .env.*
 !.env.example
+
+# Fotos da loja: ficam no computador; o sistema guarda as dos produtos no banco
+Fotos loja*/
+Fotos loja*.zip
+*:Zone.Identifier
