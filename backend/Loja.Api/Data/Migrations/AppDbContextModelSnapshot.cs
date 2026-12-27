@@ -51,6 +51,35 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("Categorias", (string)null);
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.CategoriaDespesa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<string>("NomeBusca")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NomeBusca")
+                        .IsUnique();
+
+                    b.ToTable("CategoriasDespesa", (string)null);
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.Cliente", b =>
                 {
                     b.Property<int>("Id")
@@ -207,6 +236,49 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("CompraItens", null, t =>
                         {
                             t.HasCheckConstraint("CK_CompraItens_Restante", "\"QuantidadeRestante\" >= 0 AND \"QuantidadeRestante\" <= \"Quantidade\"");
+                        });
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Despesa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.HasIndex("Data");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Despesas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Despesas_Valor", "\"Valor\" > 0");
                         });
                 });
 
@@ -804,6 +876,25 @@ namespace Loja.Api.Data.Migrations
                     b.Navigation("Compra");
 
                     b.Navigation("Variacao");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Despesa", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.CategoriaDespesa", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Loja.Api.Models.Entities.EmpresaLogo", b =>

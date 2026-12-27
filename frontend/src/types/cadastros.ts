@@ -8,6 +8,9 @@ export interface Endereco {
   uf: string | null
 }
 
+/** As categorias de produtos e as de despesas são cadastros separados, com os mesmos campos. */
+export type TipoCategoria = 'produto' | 'despesa'
+
 export interface DadosCategoria {
   nome: string
   ativo: boolean

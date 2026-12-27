@@ -1,22 +1,3 @@
-.filtros--vendas {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-/* No celular as duas datas dividem a linha e a situação fica abaixo */
-@media (max-width: 760px) {
-  .filtros--vendas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filtros--vendas > .campo:first-child {
-    grid-column: auto !important;
-  }
-
-  .filtros--vendas > .campo:last-child {
-    grid-column: 1 / -1 !important;
-  }
-}
-
 .cliente-venda {
   display: flex;
   flex-wrap: wrap;

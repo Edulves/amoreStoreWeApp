@@ -9,7 +9,6 @@ import { useVendas } from '../hooks/useVendas'
 import type { FiltroVendas, SituacaoVenda } from '../types/vendas'
 import { formatarData, formatarDinheiro, hoje } from '../utils/formatos'
 import '../components/Tabela.css'
-import './Vendas.css'
 
 export default function VendasPage() {
   const { usuario } = useAuth()
@@ -29,7 +28,7 @@ export default function VendasPage() {
         </Link>
       }
     >
-      <div className="filtros filtros--vendas">
+      <div className="filtros filtros--periodo">
         <Campo
           rotulo="De"
           type="date"

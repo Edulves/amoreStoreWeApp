@@ -1,17 +1,29 @@
 import { useForm } from 'react-hook-form'
 import { useSalvarCategoria } from '../../hooks/useCategorias'
-import type { Categoria, DadosCategoria } from '../../types/cadastros'
+import type { Categoria, DadosCategoria, TipoCategoria } from '../../types/cadastros'
 import { aplicarErros } from '../../utils/errosFormulario'
 import { Campo } from '../Campo'
 
+const textos: Record<TipoCategoria, { exemplos: string; desativar: string }> = {
+  produto: {
+    exemplos: 'Exemplos: Vestidos, Calças, Acessórios.',
+    desativar: 'Desmarque para não usá-la em novos produtos.',
+  },
+  despesa: {
+    exemplos: 'Exemplos: Transporte, Embalagem, Aluguel.',
+    desativar: 'Desmarque para não usá-la em novas despesas.',
+  },
+}
+
 interface Props {
+  tipo: TipoCategoria
   /** Sem categoria, o formulário cria uma nova. */
   categoria?: Categoria
   aoSalvar: (c: Categoria) => void
 }
 
-export function FormularioCategoria({ categoria, aoSalvar }: Props) {
-  const salvarCategoria = useSalvarCategoria(categoria?.id)
+export function FormularioCategoria({ tipo, categoria, aoSalvar }: Props) {
+  const salvarCategoria = useSalvarCategoria(tipo, categoria?.id)
   const {
     register,
     handleSubmit,
@@ -31,7 +43,7 @@ export function FormularioCategoria({ categoria, aoSalvar }: Props) {
     <form className="formulario" onSubmit={salvar} noValidate autoComplete="off">
       <Campo
         rotulo="Nome"
-        dica="Exemplos: Vestidos, Calças, Acessórios."
+        dica={textos[tipo].exemplos}
         erro={errors.nome?.message}
         {...register('nome', { validate: (v) => v.trim() !== '' || 'Informe o nome da categoria.' })}
       />
@@ -40,7 +52,7 @@ export function FormularioCategoria({ categoria, aoSalvar }: Props) {
           <input type="checkbox" {...register('ativo')} />
           <span>
             Categoria ativa
-            <small>Desmarque para não usá-la em novos produtos.</small>
+            <small>{textos[tipo].desativar}</small>
           </span>
         </label>
       )}

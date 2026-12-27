@@ -210,3 +210,24 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Período (duas datas) e uma seleção */
+
+.filtros--periodo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* No celular as duas datas dividem a linha e a seleção fica abaixo */
+@media (max-width: 760px) {
+  .filtros--periodo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtros--periodo > .campo:first-child {
+    grid-column: auto !important;
+  }
+
+  .filtros--periodo > .campo:last-child {
+    grid-column: 1 / -1 !important;
+  }
+}

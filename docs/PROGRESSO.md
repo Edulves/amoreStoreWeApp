@@ -7,8 +7,8 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 6 — Registro de vendas
-- **Próxima:** 7 — Despesas (não iniciada)
+- **Última etapa concluída:** 7 — Despesas
+- **Próxima:** 8 — Dashboard (não iniciada)
 - **Atualizado em:** 27/12/2026
 
 ## Etapas
@@ -19,7 +19,7 @@ e as instruções para rodar, no [README](../README.md).
 - [x] 4. Produtos e Estoque
 - [x] 5. Catálogo público + WhatsApp
 - [x] 6. Registro de vendas
-- [ ] 7. Despesas
+- [x] 7. Despesas
 - [ ] 8. Dashboard
 - [ ] 9. Extras (opcionais)
 - [ ] 10. Deploy
@@ -76,6 +76,11 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | Peça vendida só volta ao estoque pelo cancelamento da venda, e não por ajuste | Voltaria duas vezes se a venda fosse cancelada depois |
 | 27/12/2026 | Se a compra escolhida não tem peças suficientes, o resto sai das outras, da mais antiga para a mais nova | A tela mostra a divisão antes de salvar |
 | 27/12/2026 | O custo do item vendido é lido da compra de origem, sem cópia na venda | O custo é sempre o que foi pago na peça: corrigir a compra corrige o lucro das vendas dela |
+| 27/12/2026 | Despesas só para Admin e Gerente | Fazem parte do lucro líquido, que o Vendedor não vê |
+| 27/12/2026 | Despesa pode ser corrigida e excluída, ao contrário de venda e compra | Nenhum registro depende dela, e um lançamento repetido distorceria o lucro |
+| 27/12/2026 | Compra de peças não entra em despesas | O custo da peça já é descontado no lucro da venda; contaria duas vezes |
+| 27/12/2026 | Categorias de despesas em cadastro próprio, com a mesma tela das de produtos | São assuntos diferentes; misturadas, apareceriam no produto e no catálogo |
+| 27/12/2026 | Só despesas já ocorridas (data até hoje) | Contas a vencer são o extra "contas a pagar" |
 
 ## Pendências e ideias
 
@@ -156,3 +161,11 @@ e as instruções para rodar, no [README](../README.md).
 - O histórico do estoque mostra vendas e cancelamentos; item de compra que já esteve em uma venda não pode ser removido
 - Peças reutilizáveis: `EscolherCliente`, `lerQuantidade` e a opção `soComEstoque` de `BuscarPeca`
 - Testado pela API (inclusive vendas simultâneas da última peça) e no navegador, em computador e celular, em um PostgreSQL local descartável
+
+### Etapa 7 — Despesas (concluída em 27/12/2026)
+
+- `/despesas`: registrar, corrigir e excluir, com filtros por período e categoria e a soma do que foi filtrado
+- `/despesas/categorias`: listar, criar, editar e desativar; não há categorias prontas, a loja cadastra as suas
+- Migration `Despesas` cria `Despesas` e `CategoriasDespesa`
+- Peças reutilizáveis: `TelaCategorias` e `useCategorias(tipo)` atendem produtos e despesas; `filtros--periodo` (antes `filtros--vendas`) foi para `Tabela.css`
+- Testado pela API e no navegador, em computador e celular, em um PostgreSQL local descartável

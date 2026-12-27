@@ -14,6 +14,7 @@ const itens: { para: string; texto: string; perfis?: Perfil[] }[] = [
   { para: '/produtos', texto: 'Produtos' },
   { para: '/estoque', texto: 'Estoque' },
   { para: '/compras', texto: 'Compras', perfis: ['Admin', 'Gerente'] },
+  { para: '/despesas', texto: 'Despesas', perfis: ['Admin', 'Gerente'] },
   { para: '/clientes', texto: 'Clientes' },
   { para: '/fornecedores', texto: 'Fornecedores', perfis: ['Admin', 'Gerente'] },
   { para: '/categorias', texto: 'Categorias', perfis: ['Admin', 'Gerente'] },

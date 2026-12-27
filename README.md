@@ -123,6 +123,19 @@ Só aparecem produtos ativos, marcados "Exibir no catálogo" e com estoque. Limi
 Custo e lucro vão nulos para o Vendedor. Sem `compraItemId`, a peça sai da compra mais antiga com saldo; se a quantidade
 passar do que resta em uma compra, o item é dividido entre as compras.
 
+## Despesas (etapa 7)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/despesas?de=&ate=&categoriaId=&pagina=1` | Admin, Gerente | Despesas por período e categoria; `valorTotal` soma todas as páginas |
+| `GET /api/despesas/{id}` | Admin, Gerente | Consulta uma despesa |
+| `POST /api/despesas`, `PUT /api/despesas/{id}` | Admin, Gerente | Registra ou corrige despesa (data até hoje, categoria obrigatória) |
+| `DELETE /api/despesas/{id}` | Admin, Gerente | Exclui a despesa, sem volta |
+| `GET /api/despesas/categorias`, `GET /api/despesas/categorias/{id}` | Admin, Gerente | Consulta categorias de despesas |
+| `POST /api/despesas/categorias`, `PUT /api/despesas/categorias/{id}` | Admin, Gerente | Cria ou altera categoria de despesa (nome único; é desativada, não excluída) |
+
+A compra de peças não é despesa: o custo delas já é descontado no lucro de cada venda.
+
 ## Migrations
 
 Nova migration:

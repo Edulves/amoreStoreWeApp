@@ -94,7 +94,7 @@ frontend/src/
 - **MovimentacaoEstoque** (compra, correção de compra, perda, defeito, contagem; na etapa 6, venda e devolução)
 - **Cliente**
 - **Venda** (data, cliente opcional, usuário que registrou, situação) e **VendaItem** (variação, item da compra de origem, quantidade, preço de venda e preço final; o custo vem da compra)
-- **Despesa** (descrição, data, valor) e **CategoriaDespesa** (transporte, embalagem, aluguel etc.)
+- **Despesa** (descrição, data, valor, categoria, usuário que registrou) e **CategoriaDespesa** (transporte, embalagem, aluguel etc.)
 
 ## 5. Etapas de desenvolvimento
 

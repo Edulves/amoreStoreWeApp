@@ -2,11 +2,13 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import { RotaProtegida } from './auth/RotaProtegida'
 import { Layout } from './components/Layout'
+import CategoriasDespesaPage from './pages/CategoriasDespesaPage'
 import CategoriasPage from './pages/CategoriasPage'
 import ClientesPage from './pages/ClientesPage'
 import CompraPage from './pages/CompraPage'
 import ComprasPage from './pages/ComprasPage'
 import DashboardPage from './pages/DashboardPage'
+import DespesasPage from './pages/DespesasPage'
 import EmpresaPage from './pages/EmpresaPage'
 import EstoquePage from './pages/EstoquePage'
 import FornecedoresPage from './pages/FornecedoresPage'
@@ -40,6 +42,8 @@ export default function AreaEquipe() {
               <Route path="/compras" element={<ComprasPage />} />
               <Route path="/compras/nova" element={<CompraPage />} />
               <Route path="/compras/:id" element={<CompraPage />} />
+              <Route path="/despesas" element={<DespesasPage />} />
+              <Route path="/despesas/categorias" element={<CategoriasDespesaPage />} />
               <Route path="/fornecedores" element={<FornecedoresPage />} />
               <Route path="/categorias" element={<CategoriasPage />} />
             </Route>
