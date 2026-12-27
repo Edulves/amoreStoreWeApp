@@ -89,7 +89,7 @@ e as instruções para rodar, no [README](../README.md).
 
 - [ ] Criar testes automatizados (xUnit e Vitest estão no plano, mas ainda não existem)
 - [ ] Definir um banco separado para testes, criado pelo administrador do PostgreSQL
-- [ ] Atualizar a dependência `Microsoft.Bcl.Cryptography` 10.0.2 (indireta): o build avisa de vulnerabilidade alta (NU1903, GHSA-jhxf-6qff-p2jg)
+- [x] Atualizar a dependência `Microsoft.Bcl.Cryptography` (indireta): fixada em 10.0.16 no `Loja.Api.csproj` (CVE-2026-128145); remover a linha quando o `JwtBearer` trouxer versão corrigida
 - [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
 - [ ] Avaliar: devolução de só parte das peças de uma venda (hoje se cancela a venda inteira e se registra outra)
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
@@ -98,6 +98,7 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] No deploy: configurar `ForwardedHeaders`; atrás de um proxy, todos teriam o mesmo IP e dividiriam os limites de requisições
 - [ ] No deploy: prévia com foto ao enviar o link da peça no WhatsApp (as meta tags precisam vir prontas do servidor)
 - [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
+- [ ] No deploy: usar o runtime do .NET 10.0.16 ou mais novo; a CVE-2026-128145 também atinge o runtime
 
 ## Problemas conhecidos
 
