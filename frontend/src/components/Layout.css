@@ -1,7 +1,7 @@
 .layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 256px minmax(0, 1fr);
 }
 
 .layout__pular {
@@ -11,8 +11,8 @@
   z-index: 30;
   padding: 10px 14px;
   background: #fff;
-  color: var(--cor-primaria);
-  border-radius: 6px;
+  color: var(--carvao);
+  border-radius: 999px;
   transform: translateY(-200%);
 }
 
@@ -36,11 +36,15 @@
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: 20px 16px 16px;
+  gap: 32px;
+  padding: 32px 16px 16px;
   overflow-y: auto;
   color: #fff;
-  background: var(--cor-primaria-escura);
+  background: var(--carvao);
+}
+
+.menu .marca-loja {
+  padding: 0 18px;
 }
 
 .menu nav {
@@ -50,35 +54,26 @@
 }
 
 .menu a {
-  position: relative;
   display: block;
-  padding: 11px 12px 11px 20px;
-  color: #e9dbe4;
+  padding: 10px 18px;
+  color: var(--texto-no-escuro);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
 }
 
 .menu a:hover {
   color: #fff;
-  background: rgb(255 255 255 / 0.07);
+  background: var(--carvao-claro);
 }
 
-/* A mesma costura da etiqueta marca a página atual */
 .menu a.active {
-  color: #fff;
-  font-weight: 600;
-}
-
-.menu a.active::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  inset-block: 8px;
-  border-left: 2px dashed var(--cor-linha);
+  color: var(--rose-no-escuro);
+  background: var(--carvao-claro);
 }
 
 .menu :focus-visible {
-  outline-color: var(--cor-linha);
+  outline-color: var(--rose);
 }
 
 .menu__conta {
@@ -87,7 +82,7 @@
   gap: 8px;
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid rgb(255 255 255 / 0.18);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .menu__conta a {
@@ -104,24 +99,24 @@
 }
 
 .menu__detalhe {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: #d3bccb;
+  font-size: 0.9375rem;
+  color: var(--texto-no-escuro);
 }
 
 .menu__conta button {
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 999px;
   background: transparent;
-  color: #e9dbe4;
+  color: var(--texto-no-escuro);
   font: inherit;
   cursor: pointer;
 }
 
 .menu__conta button:hover {
   color: #fff;
-  background: rgb(255 255 255 / 0.07);
+  background: var(--carvao-claro);
 }
 
 @media (max-width: 860px) {
@@ -140,13 +135,12 @@
     height: 56px;
     padding: 0 8px 0 20px;
     color: #fff;
-    background: var(--cor-primaria-escura);
+    background: var(--carvao);
   }
 
-  .layout__topo strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .layout__topo img {
+    width: 112px;
+    height: auto;
   }
 
   .layout__topo button {
@@ -156,19 +150,19 @@
     background: transparent;
     color: #fff;
     font: inherit;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
   }
 
   .layout__topo button:focus-visible {
-    outline-color: var(--cor-linha);
+    outline-color: var(--rose);
   }
 
   .layout__sombra {
     position: fixed;
     inset: 56px 0 0;
     z-index: 9;
-    background: rgb(31 29 36 / 0.5);
+    background: rgb(36 36 36 / 0.5);
   }
 
   .menu {
@@ -181,6 +175,11 @@
     visibility: hidden; /* fechado, também sai da navegação por teclado */
     transform: translateX(-100%);
     transition: transform 0.2s ease-out, visibility 0.2s;
+  }
+
+  /* A barra do topo já mostra a logo da Amore Store */
+  .menu .marca-loja img:not(.marca-loja__enviada) {
+    display: none;
   }
 
   .menu--aberto {

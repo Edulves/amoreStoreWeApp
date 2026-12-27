@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import logoSimbolo from '../assets/logo-simbolo.svg'
 import { useAuth } from '../auth/AuthContext'
 import { useEmpresa } from '../hooks/useEmpresa'
 import type { Perfil } from '../types/auth'
-import { Etiqueta } from './Etiqueta'
+import { MarcaLoja } from './MarcaLoja'
 import './Layout.css'
 
 /** Itens do menu. As próximas etapas acrescentam os seus aqui. */
@@ -35,7 +36,7 @@ export function Layout() {
       </a>
 
       <header className="layout__topo">
-        <strong>{empresa?.nome || 'Loja'}</strong>
+        <img src={logoSimbolo} alt={empresa?.nome || 'Amore Store'} width={425} height={111} />
         <button type="button" aria-expanded={menuAberto} aria-controls="menu" onClick={() => setMenuAberto((v) => !v)}>
           {menuAberto ? 'Fechar' : 'Menu'}
         </button>
@@ -46,7 +47,7 @@ export function Layout() {
         className={menuAberto ? 'menu menu--aberto' : 'menu'}
         onKeyDown={(e) => e.key === 'Escape' && fecharMenu()}
       >
-        <Etiqueta
+        <MarcaLoja
           nome={empresa?.nome ?? ''}
           cidade={empresa?.cidade}
           uf={empresa?.uf}

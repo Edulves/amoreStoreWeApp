@@ -13,7 +13,7 @@ export default function DashboardPage() {
     <Pagina titulo="Início" descricao={`Olá, ${usuario?.nome.split(' ')[0]}.`}>
       {faltaCadastrarLoja ? (
         <>
-          <p>Comece pelos dados da loja: o nome e a logo aparecem na etiqueta do menu.</p>
+          <p>Comece pelos dados da loja: a logo e a cidade aparecem no menu.</p>
           <Link className="botao" to="/empresa">
             Preencher dados da loja
           </Link>

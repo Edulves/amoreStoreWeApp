@@ -1,0 +1,22 @@
+.marca-loja img {
+  display: block;
+  width: 156px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* A logo enviada pode ter sido feita para fundo claro */
+.marca-loja .marca-loja__enviada {
+  width: auto;
+  max-height: 104px;
+  padding: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.marca-loja p {
+  margin: 10px 0 0;
+  color: var(--texto-no-escuro);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}

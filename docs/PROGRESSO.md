@@ -47,7 +47,6 @@ e as instruções para rodar, no [README](../README.md).
 | 26/12/2026 | Troca de senha e desativação excluem os refresh tokens, em vez de revogar | Um token revogado reapresentado por outro aparelho derrubaria também a sessão nova |
 | 26/12/2026 | Logo guardada no banco, em tabela própria, até 1 MB (PNG, JPG ou WebP) | Entra no backup do banco e dispensa pasta de arquivos no servidor |
 | 26/12/2026 | CNPJ aceita o formato alfanumérico | Em vigor para novos CNPJs desde julho/2026 |
-| 26/12/2026 | Identidade visual: etiqueta de tecido costurada no menu, cor ameixa, fonte Archivo | A linha mostarda só aparece na etiqueta e na página atual; o resto fica discreto |
 | 26/12/2026 | Categoria, fornecedor e cliente são desativados, nunca excluídos | Mesma regra dos usuários: produtos, vendas e crediário vão apontar para eles |
 | 26/12/2026 | Clientes liberados a todos os perfis; fornecedores e alteração de categorias só para Admin e Gerente | O vendedor cadastra o cliente no atendimento; compras são assunto da gerência |
 | 26/12/2026 | Coluna `NomeBusca` (minúsculas, sem acentos) para pesquisar, ordenar e evitar nomes repetidos | A extensão `unaccent` do PostgreSQL exigiria criar algo além de tabelas |
@@ -68,7 +67,9 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | WhatsApp do catálogo em campo próprio, separado do telefone da loja | O número é público e pode ser outro; vazio, o botão não aparece |
 | 27/12/2026 | A regra do que é público fica só em `CatalogoRepository.Disponiveis` | Uma consulta nova não mostra por engano peça oculta, desativada ou sem estoque |
 | 27/12/2026 | Catálogo e telas da equipe carregados em separado (`Catalogo.tsx` e `AreaEquipe.tsx`) | O cliente baixa menos e nem tenta renovar sessão |
-| 27/12/2026 | Catálogo com a marca Amore Store: carvão, papel e rosé da logo, fonte Jost; as telas da equipe continuam em ameixa | É a parte que o cliente vê; as fotos das peças pedem um fundo neutro |
+| 27/12/2026 | Catálogo e telas da equipe com a marca Amore Store: carvão, papel e rosé da logo, fonte Jost (no lugar da etiqueta costurada, da cor ameixa e da Archivo) | Uma identidade só; as fotos das peças pedem um fundo neutro |
+| 27/12/2026 | Cores, botões e campos definidos só em `index.css`; `Catalogo.css` guarda o que é próprio do catálogo | Uma mudança na marca vale para o site todo |
+| 27/12/2026 | O menu mostra a logo enviada em Dados da loja ou, sem ela, a da Amore Store | Manter o envio de logo funcionando |
 | 27/12/2026 | Logo do catálogo em SVG no código (`src/assets`), e não a enviada em Dados da loja | A enviada pode ter fundo próprio, que apareceria sobre a faixa escura; trocar a logo exige trocar os arquivos |
 
 ## Pendências e ideias
@@ -79,7 +80,6 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
 - [ ] Etapa 6: mostrar ao Vendedor o Id e a data da compra de origem (hoje `GET /api/estoque/{id}/compras` é só de Admin e Gerente)
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
-- [ ] Tirar "crediário" do texto da tela de login (`LoginPage.tsx`), já que virou extra
 - [ ] Preencher Dados da loja (nome e WhatsApp do catálogo): sem o WhatsApp, os botões de contato não aparecem
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
 - [ ] No deploy: configurar `ForwardedHeaders`; atrás de um proxy, todos teriam o mesmo IP e dividiriam os limites de requisições
@@ -140,3 +140,4 @@ e as instruções para rodar, no [README](../README.md).
 - Dados da loja ganhou o WhatsApp do catálogo (migration `WhatsAppCatalogo`, uma coluna em `Empresas`); o menu ganhou "Ver catálogo"
 - Testado pela API e no navegador, em um PostgreSQL local descartável; o link do WhatsApp foi conferido, sem enviar mensagem
 - Novo visual (27/12/2026): abertura com a peça mais nova, categorias em botões, "Veja também" na página da peça e, no celular, botão do WhatsApp sempre à vista; o rodapé tem um link para falar com a loja sem escolher peça
+- Mesmo visual nas telas da equipe (27/12/2026): login, menu, tabelas, formulários e ícone da aba; `MarcaLoja` substitui `Etiqueta`. Conferido no navegador com a API simulada, em computador e celular

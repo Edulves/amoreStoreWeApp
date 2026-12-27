@@ -1,19 +1,27 @@
+/* Identidade da Amore Store, a mesma no catálogo e nas telas da equipe.
+   Cores tiradas da logo. Controles são arredondados; fotos, tabelas e blocos têm canto reto. */
 :root {
-  --cor-primaria: #7a2e5c; /* ameixa */
-  --cor-primaria-escura: #4f1c3c;
-  --cor-linha: #e3a72f; /* linha de costura: só na etiqueta e na página atual */
-  --cor-texto: #1f1d24;
-  --cor-texto-suave: #625e6a;
-  --cor-borda: #d9d5de;
-  --cor-borda-campo: #8d8796;
-  --cor-fundo: #f7f5f8;
+  --carvao: #242424;
+  --carvao-claro: #353232; /* realce sobre o carvão */
+  --papel: #fafafa;
+  --rose: #f3bbb6;
+  --rose-claro: #fbe9e6;
+  --rose-realce: #fbd3ce;
+  --rose-escuro: #9c4a54; /* rosé legível em texto sobre o papel */
+  --rose-no-escuro: #fbcac4; /* rosé em texto sobre o carvão */
+  --texto-no-escuro: #dcd5d3;
+
+  --cor-texto: var(--carvao);
+  --cor-texto-suave: #66605f;
+  --cor-borda: #e6dedc;
+  --cor-borda-campo: #948b89;
   --cor-erro: #a12828;
   --cor-sucesso: #1f6350;
 
-  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-family: 'Jost Variable', system-ui, sans-serif;
   line-height: 1.5;
   color: var(--cor-texto);
-  background: var(--cor-fundo);
+  background: var(--papel);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -25,15 +33,35 @@
 
 body {
   margin: 0;
+  font-size: 1.0625rem; /* a Jost é miúda */
 }
 
 :focus-visible {
-  outline: 2px solid var(--cor-primaria);
+  outline: 2px solid var(--carvao);
   outline-offset: 2px;
 }
 
 a {
-  color: var(--cor-primaria);
+  color: var(--carvao);
+  text-underline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* A logo aparece como quem assina, da esquerda para a direita */
+@keyframes assinar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 .tela-carregando {
@@ -55,19 +83,18 @@ a {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .pagina__topo h1 {
   margin: 0;
-  font-size: 1.75rem;
-  font-weight: 650;
-  line-height: 1.2;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;
 }
 
 .pagina__topo p {
   max-width: 60ch;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--cor-texto-suave);
 }
 
@@ -77,20 +104,22 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0 18px;
-  border: 1px solid var(--cor-primaria);
-  border-radius: 6px;
-  background: var(--cor-primaria);
-  color: #fff;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--carvao);
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .botao:hover:not(:disabled) {
-  background: var(--cor-primaria-escura);
+  border-color: var(--rose-realce);
+  background: var(--rose-realce);
 }
 
 .botao:disabled {
@@ -99,23 +128,23 @@ a {
 }
 
 .botao--secundario {
-  background: #fff;
-  color: var(--cor-primaria);
-}
-
-.botao--secundario:hover:not(:disabled) {
-  background: #f4ebf1;
+  border-color: var(--cor-borda-campo);
+  background: transparent;
 }
 
 .botao--texto {
-  padding: 0 10px;
+  padding: 0 4px;
   border-color: transparent;
   background: transparent;
-  color: var(--cor-primaria);
+  color: var(--rose-escuro);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .botao--texto:hover:not(:disabled) {
-  background: #f4ebf1;
+  border-color: transparent;
+  background: transparent;
+  color: var(--carvao);
 }
 
 /* Formulários */
@@ -140,26 +169,34 @@ a {
 .campo label {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 1rem;
 }
 
 .campo input,
 .campo select,
 .campo textarea {
   width: 100%;
-  height: 42px;
-  padding: 0 12px;
+  height: 46px;
+  padding: 0 18px;
   border: 1px solid var(--cor-borda-campo);
-  border-radius: 6px;
+  border-radius: 999px;
   background: #fff;
   color: inherit;
   font: inherit;
 }
 
+.campo select {
+  padding-right: 44px;
+  appearance: none;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23242424' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 20px center;
+}
+
 .campo textarea {
   height: auto;
-  padding: 10px 12px;
+  padding: 12px 18px;
+  border-radius: 23px;
   resize: vertical;
 }
 
@@ -170,7 +207,7 @@ a {
 .campo__dica,
 .campo__erro {
   margin: 6px 0 0;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--cor-texto-suave);
 }
 
@@ -188,12 +225,12 @@ a {
   width: 18px;
   height: 18px;
   margin: 3px 0 0;
-  accent-color: var(--cor-primaria);
+  accent-color: var(--carvao);
 }
 
 .opcao small {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--cor-texto-suave);
 }
 
@@ -201,8 +238,8 @@ a {
 
 .aviso {
   margin: 0;
-  padding: 10px 14px;
-  border-radius: 6px;
+  padding: 10px 18px;
+  border-radius: 23px;
   background: #e6f2ee;
   color: var(--cor-sucesso);
 }
@@ -227,7 +264,7 @@ a {
   padding: 24px 28px 40px;
   border: 0;
   color: inherit;
-  background: #fff;
+  background: var(--papel);
 }
 
 .painel[open] {
@@ -235,7 +272,7 @@ a {
 }
 
 .painel::backdrop {
-  background: rgb(31 29 36 / 0.5);
+  background: rgb(36 36 36 / 0.5);
 }
 
 @keyframes painel-entra {
@@ -255,8 +292,8 @@ a {
 
 .painel__topo h2 {
   margin: 0;
-  font-size: 1.3rem;
-  line-height: 1.25;
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
 }
 
 .painel__secao {
@@ -267,7 +304,7 @@ a {
 
 .painel__secao h3 {
   margin: 0 0 4px;
-  font-size: 1.05rem;
+  font-size: 1.375rem;
 }
 
 .painel__secao > p {
@@ -298,9 +335,8 @@ a {
 }
 
 .formulario h2 {
-  margin: 14px 0 0;
-  font-size: 1.2rem;
-  line-height: 1.3;
+  margin: 20px 0 0;
+  font-size: 1.5rem;
 }
 
 .formulario h2:first-child {

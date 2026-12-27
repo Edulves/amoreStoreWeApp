@@ -4,7 +4,7 @@ import { mensagemDeErro } from '../api/client'
 import { Campo } from '../components/Campo'
 import { CamposEndereco } from '../components/CamposEndereco'
 import { ErroConsulta } from '../components/ErroConsulta'
-import { Etiqueta } from '../components/Etiqueta'
+import { MarcaLoja } from '../components/MarcaLoja'
 import { Pagina } from '../components/Pagina'
 import { useAtualizarEmpresa, useEmpresa, useEnviarLogo, useRemoverLogo } from '../hooks/useEmpresa'
 import type { DadosEmpresa, Empresa } from '../types/empresa'
@@ -28,7 +28,7 @@ export default function EmpresaPage() {
   const { data: empresa, error, refetch } = useEmpresa()
 
   return (
-    <Pagina titulo="Dados da loja" descricao="Identificação, contato e endereço. O nome e a logo aparecem no menu para toda a equipe.">
+    <Pagina titulo="Dados da loja" descricao="Identificação, contato e endereço. A logo e a cidade aparecem no menu para toda a equipe.">
       {empresa ? (
         <FormularioEmpresa empresa={empresa} />
       ) : error ? (
@@ -71,9 +71,9 @@ function FormularioEmpresa({ empresa }: { empresa: Empresa }) {
 
   return (
     <div className="empresa">
-      <aside className="empresa__etiqueta">
-        <div className="empresa__tecido">
-          <Etiqueta nome={nome} cidade={cidade} uf={uf} logoUrl={empresa.logoUrl} />
+      <aside className="empresa__marca">
+        <div className="empresa__previa">
+          <MarcaLoja nome={nome} cidade={cidade} uf={uf} logoUrl={empresa.logoUrl} />
         </div>
         <Logo empresa={empresa} />
       </aside>
@@ -176,7 +176,7 @@ function Logo({ empresa }: { empresa: Empresa }) {
           Remover logo
         </button>
       )}
-      <p className="campo__dica">PNG, JPG ou WebP de até 1 MB. Sem logo, a etiqueta mostra o nome.</p>
+      <p className="campo__dica">PNG, JPG ou WebP de até 1 MB. Sem enviar uma, o menu usa a logo da Amore Store.</p>
       {erro && (
         <p className="campo__erro" role="alert">
           {mensagemDeErro(erro, 'Não foi possível atualizar a logo.')}

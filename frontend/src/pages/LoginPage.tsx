@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { mensagemDeErro } from '../api/client'
+import logoEscuro from '../assets/logo-fundo-escuro.svg'
 import './LoginPage.css'
 
 export default function LoginPage() {
@@ -39,9 +40,9 @@ export default function LoginPage() {
   return (
     <div className="login">
       <aside className="login__marca">
-        <div className="login__logo">Loja</div>
+        <img src={logoEscuro} alt="Amore Store, inspirada em você" width={434} height={240} />
         <h1>Gestão completa para sua loja de moda</h1>
-        <p>Estoque, vendas, crediário e financeiro em um só lugar.</p>
+        <p>Estoque, vendas e financeiro em um só lugar.</p>
       </aside>
 
       <main className="login__painel">
@@ -49,38 +50,42 @@ export default function LoginPage() {
           <h2>Entrar</h2>
           <p className="login__sub">Acesse com seu e-mail e senha.</p>
 
-          <label htmlFor="email">E-mail</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="username"
-            autoFocus
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="voce@sualoja.com"
-          />
-
-          <label htmlFor="senha">Senha</label>
-          <div className="login__senha">
+          <div className="campo">
+            <label htmlFor="email">E-mail</label>
             <input
-              id="senha"
-              type={mostrarSenha ? 'text' : 'password'}
-              autoComplete="current-password"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
+              id="email"
+              type="email"
+              autoComplete="username"
+              autoFocus
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="voce@sualoja.com"
             />
-            <button type="button" onClick={() => setMostrarSenha((v) => !v)}>
-              {mostrarSenha ? 'Ocultar' : 'Mostrar'}
-            </button>
+          </div>
+
+          <div className="campo">
+            <label htmlFor="senha">Senha</label>
+            <div className="login__senha">
+              <input
+                id="senha"
+                type={mostrarSenha ? 'text' : 'password'}
+                autoComplete="current-password"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+              />
+              <button type="button" className="botao botao--texto" onClick={() => setMostrarSenha((v) => !v)}>
+                {mostrarSenha ? 'Ocultar' : 'Mostrar'}
+              </button>
+            </div>
           </div>
 
           {erro && (
-            <div className="login__erro" role="alert">
+            <p className="aviso aviso--erro" role="alert">
               {erro}
-            </div>
+            </p>
           )}
 
-          <button className="login__entrar" type="submit" disabled={enviando}>
+          <button className="botao" type="submit" disabled={enviando}>
             {enviando ? 'Entrando…' : 'Entrar'}
           </button>
         </form>

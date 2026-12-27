@@ -3,7 +3,8 @@
   padding: 0;
   list-style: none;
   border: 1px solid var(--cor-borda);
-  border-radius: 6px;
+  border-radius: 23px;
+  overflow: hidden;
   background: #fff;
 }
 
@@ -18,7 +19,7 @@
   gap: 2px 16px;
   width: 100%;
   min-height: 44px;
-  padding: 9px 14px;
+  padding: 9px 18px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -27,8 +28,14 @@
   cursor: pointer;
 }
 
+/* A lista corta o que passa da borda: o foco fica por dentro */
+.buscar-peca li button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 23px;
+}
+
 .buscar-peca li button:hover:not(:disabled) {
-  background: #f4ebf1;
+  background: var(--rose-claro);
 }
 
 .buscar-peca li button:disabled {

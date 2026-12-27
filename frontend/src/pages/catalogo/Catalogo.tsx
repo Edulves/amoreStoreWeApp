@@ -1,4 +1,3 @@
-import '@fontsource-variable/jost/wght.css'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import logoEscuro from '../../assets/logo-fundo-escuro.svg'
 import { useCatalogoLoja } from '../../hooks/useCatalogo'
