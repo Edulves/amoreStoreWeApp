@@ -68,6 +68,8 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | WhatsApp do catálogo em campo próprio, separado do telefone da loja | O número é público e pode ser outro; vazio, o botão não aparece |
 | 27/12/2026 | A regra do que é público fica só em `CatalogoRepository.Disponiveis` | Uma consulta nova não mostra por engano peça oculta, desativada ou sem estoque |
 | 27/12/2026 | Catálogo e telas da equipe carregados em separado (`Catalogo.tsx` e `AreaEquipe.tsx`) | O cliente baixa menos e nem tenta renovar sessão |
+| 27/12/2026 | Catálogo com a marca Amore Store: carvão, papel e rosé da logo, fonte Jost; as telas da equipe continuam em ameixa | É a parte que o cliente vê; as fotos das peças pedem um fundo neutro |
+| 27/12/2026 | Logo do catálogo em SVG no código (`src/assets`), e não a enviada em Dados da loja | A enviada pode ter fundo próprio, que apareceria sobre a faixa escura; trocar a logo exige trocar os arquivos |
 
 ## Pendências e ideias
 
@@ -78,6 +80,7 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Etapa 6: mostrar ao Vendedor o Id e a data da compra de origem (hoje `GET /api/estoque/{id}/compras` é só de Admin e Gerente)
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
 - [ ] Tirar "crediário" do texto da tela de login (`LoginPage.tsx`), já que virou extra
+- [ ] Preencher Dados da loja (nome e WhatsApp do catálogo): sem o WhatsApp, os botões de contato não aparecem
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
 - [ ] No deploy: configurar `ForwardedHeaders`; atrás de um proxy, todos teriam o mesmo IP e dividiriam os limites de requisições
 - [ ] No deploy: prévia com foto ao enviar o link da peça no WhatsApp (as meta tags precisam vir prontas do servidor)
@@ -136,3 +139,4 @@ e as instruções para rodar, no [README](../README.md).
 - API pública em `/api/catalogo`, com DTOs próprios e limite por IP: 120 consultas e 600 fotos por minuto
 - Dados da loja ganhou o WhatsApp do catálogo (migration `WhatsAppCatalogo`, uma coluna em `Empresas`); o menu ganhou "Ver catálogo"
 - Testado pela API e no navegador, em um PostgreSQL local descartável; o link do WhatsApp foi conferido, sem enviar mensagem
+- Novo visual (27/12/2026): abertura com a peça mais nova, categorias em botões, "Veja também" na página da peça e, no celular, botão do WhatsApp sempre à vista; o rodapé tem um link para falar com a loja sem escolher peça

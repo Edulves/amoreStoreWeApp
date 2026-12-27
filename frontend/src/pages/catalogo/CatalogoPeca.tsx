@@ -1,12 +1,15 @@
 import { isAxiosError } from 'axios'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { urlFoto, urlMiniatura } from '../../api/produtosApi'
 import { ErroConsulta } from '../../components/ErroConsulta'
-import { useCatalogoLoja, useCatalogoProduto } from '../../hooks/useCatalogo'
+import { useCatalogoLoja, useCatalogoProduto, useCatalogoProdutos } from '../../hooks/useCatalogo'
 import type { CatalogoProduto } from '../../types/catalogo'
 import { formatarDinheiro } from '../../utils/formatos'
 import { ehUnico, linkWhatsApp } from '../../utils/whatsapp'
+import { SemFoto } from './SemFoto'
+import { Topo } from './Topo'
+import { Vitrine } from './Vitrine'
 
 export function CatalogoPeca() {
   const { codigo = '' } = useParams()
@@ -24,23 +27,42 @@ export function CatalogoPeca() {
 
   return (
     <>
-      <Voltar />
-      {esgotada ? (
-        <div className="catalogo__vazio">
-          <h1>Esta peça não está mais disponível</h1>
-          <p>Ela pode ter sido vendida. Veja o que temos agora no catálogo.</p>
-          <Link className="botao" to="/catalogo">
-            Ver o catálogo
-          </Link>
-        </div>
-      ) : produto ? (
-        <Detalhes key={produto.codigo} produto={produto} whatsApp={loja?.whatsApp ?? null} />
-      ) : error ? (
-        <ErroConsulta erro={error} mensagem="Não foi possível carregar a peça." tentarDeNovo={refetch} />
-      ) : (
-        <p>Carregando peça…</p>
-      )}
+      <Topo>
+        <Voltar />
+      </Topo>
+      <main className="catalogo__conteudo">
+        {esgotada ? (
+          <div className="catalogo__vazio">
+            <h1>Esta peça não está mais disponível</h1>
+            <p>Ela pode ter sido vendida. Veja o que temos agora no catálogo.</p>
+            <Link className="botao" to="/catalogo">
+              Ver o catálogo
+            </Link>
+          </div>
+        ) : produto ? (
+          <Detalhes key={produto.codigo} produto={produto} whatsApp={loja?.whatsApp ?? null} />
+        ) : error ? (
+          <ErroConsulta erro={error} mensagem="Não foi possível carregar a peça." tentarDeNovo={refetch} />
+        ) : (
+          <p className="catalogo__carregando">Carregando peça…</p>
+        )}
+        {(produto || esgotada) && <OutrasPecas codigo={codigo} />}
+      </main>
     </>
+  )
+}
+
+/** As peças mais novas da loja, fora a que está aberta. */
+function OutrasPecas({ codigo }: { codigo: string }) {
+  const { data } = useCatalogoProdutos({ busca: '', categoriaId: '', tamanho: '', cor: '', pagina: 1 })
+  const outras = data?.itens.filter((p) => p.codigo !== codigo.toUpperCase()).slice(0, 4) ?? []
+  if (outras.length === 0) return null
+
+  return (
+    <section className="outras">
+      <h2>Veja também</h2>
+      <Vitrine pecas={outras} />
+    </section>
   )
 }
 
@@ -51,7 +73,7 @@ function Voltar() {
 
   return (
     <Link
-      className="catalogo__voltar"
+      className="voltar"
       to="/catalogo"
       onClick={(e) => {
         if (!veioDaLista || e.ctrlKey || e.metaKey || e.shiftKey) return
@@ -59,7 +81,7 @@ function Voltar() {
         navegar(-1)
       }}
     >
-      Voltar ao catálogo
+      Voltar<span> ao catálogo</span>
     </Link>
   )
 }
@@ -73,6 +95,7 @@ function Detalhes({ produto, whatsApp }: { produto: CatalogoProduto; whatsApp: s
   const [tamanho, setTamanho] = useState(tamanhos.length === 1 ? tamanhos[0] : null)
   const [cor, setCor] = useState(cores.length === 1 ? cores[0] : null)
   const [avisar, setAvisar] = useState(false)
+  const opcoes = useRef<HTMLDivElement>(null)
 
   const existe = (t: string | null, c: string | null) =>
     combinacoes.some((x) => (t === null || x.tamanho === t) && (c === null || x.cor === c))
@@ -89,13 +112,21 @@ function Detalhes({ produto, whatsApp }: { produto: CatalogoProduto; whatsApp: s
     if (!existe(tamanho, c)) setTamanho(null)
   }
 
+  /** Mostra o que falta e leva até a primeira opção sem escolha, que pode estar fora da tela. */
+  function pedirEscolha() {
+    setAvisar(true)
+    const grupo = [...(opcoes.current?.querySelectorAll('fieldset') ?? [])].find((g) => !g.querySelector(':checked'))
+    grupo?.querySelector('input')?.focus({ preventScroll: true })
+    grupo?.scrollIntoView({ block: 'center' })
+  }
+
   return (
     <article className="peca">
       <div className="peca__fotos">
         {fotos.length > 0 ? (
           <img className="peca__foto" src={urlFoto(fotos[foto])} alt={`${produto.nome}, foto ${foto + 1} de ${fotos.length}`} />
         ) : (
-          <span className="sem-foto">Foto em breve</span>
+          <SemFoto />
         )}
         {fotos.length > 1 && (
           <div className="peca__miniaturas" role="group" aria-label="Fotos">
@@ -116,36 +147,38 @@ function Detalhes({ produto, whatsApp }: { produto: CatalogoProduto; whatsApp: s
 
       <div className="peca__dados">
         <h1>{produto.nome}</h1>
-        <p className="peca__preco">{formatarDinheiro(produto.preco)}</p>
+        <p className="peca__preco preco">{formatarDinheiro(produto.preco)}</p>
 
-        {!tamanhos.every(ehUnico) && (
-          <Opcoes
-            titulo="Tamanho"
-            valores={tamanhos}
-            escolhido={tamanho}
-            combina={(t) => existe(t, cor)}
-            aoEscolher={escolherTamanho}
-          />
-        )}
-        {!cores.every(ehUnico) && (
-          <Opcoes titulo="Cor" valores={cores} escolhido={cor} combina={(c) => existe(tamanho, c)} aoEscolher={escolherCor} />
-        )}
+        <div ref={opcoes}>
+          {!tamanhos.every(ehUnico) && (
+            <Opcoes
+              titulo="Tamanho"
+              valores={tamanhos}
+              escolhido={tamanho}
+              combina={(t) => existe(t, cor)}
+              aoEscolher={escolherTamanho}
+            />
+          )}
+          {!cores.every(ehUnico) && (
+            <Opcoes titulo="Cor" valores={cores} escolhido={cor} combina={(c) => existe(tamanho, c)} aoEscolher={escolherCor} />
+          )}
+        </div>
 
         {whatsApp && (
           <div className="peca__acao">
+            {avisar && falta && (
+              <p className="campo__erro" role="alert">
+                Escolha {falta} para continuar.
+              </p>
+            )}
             {escolha ? (
               <a className="botao" href={linkWhatsApp(whatsApp, produto, escolha)} target="_blank" rel="noreferrer">
                 Chamar no WhatsApp
               </a>
             ) : (
-              <button type="button" className="botao" onClick={() => setAvisar(true)}>
+              <button type="button" className="botao" onClick={pedirEscolha}>
                 Chamar no WhatsApp
               </button>
-            )}
-            {avisar && falta && (
-              <p className="campo__erro" role="alert">
-                Escolha {falta} para continuar.
-              </p>
             )}
           </div>
         )}
