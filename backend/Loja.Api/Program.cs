@@ -14,10 +14,12 @@ builder.Services.AddOpenApi();
 builder.Services
     .AddBancoDeDados(builder.Configuration)
     .AddCamadas()
+    .AddProxyReverso()
     .AddAutenticacaoJwt(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseForwardedHeaders(); // antes de tudo: os demais usam o IP e o HTTPS do visitante
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
@@ -26,6 +28,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference(); // documentação em /scalar
 }
 
+app.UseFrontEnd();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
