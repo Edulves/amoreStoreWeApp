@@ -1,0 +1,32 @@
+# Produção na VPS: usa o PostgreSQL que já roda lá (container "postgres", rede "backend").
+# Passo a passo em docs/DEPLOY.md.
+name: amore-store
+
+services:
+  # O nome do serviço também vale na rede compartilhada: não usar um genérico, como "api"
+  amore-store:
+    build: .
+    image: amore-store
+    container_name: amore-store
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=${DB_HOST:-postgres};Port=5432;Database=${DB_NOME:?defina DB_NOME no .env};Username=${DB_USUARIO:?defina DB_USUARIO no .env};Password=${DB_SENHA:?defina DB_SENHA no .env}"
+      Jwt__Key: ${JWT_KEY:?defina JWT_KEY no .env}
+      AdminInicial__Nome: ${ADMIN_NOME:-Administrador}
+      AdminInicial__Email: ${ADMIN_EMAIL:-}
+      AdminInicial__Senha: ${ADMIN_SENHA:-}
+    ports:
+      # Só localhost: o acesso externo passa pelo Nginx da VPS
+      - "127.0.0.1:${PORTA:-5010}:8080"
+    networks:
+      - db
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  db:
+    external: true
+    name: ${DB_REDE:-backend}

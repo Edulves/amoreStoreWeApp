@@ -8,7 +8,8 @@ e as instruções para rodar, no [README](../README.md).
 ## Situação atual
 
 - **Última etapa concluída:** 8 — Dashboard
-- **Próxima:** 9 — Extras (opcionais) ou 10 — Deploy
+- **Em andamento:** 10 — Deploy: arquivos prontos, falta subir na VPS seguindo o [DEPLOY.md](DEPLOY.md)
+- **Depois:** 9 — Extras (opcionais)
 - **Atualizado em:** 27/12/2026
 
 ## Etapas
@@ -84,6 +85,10 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | O dashboard é a página inicial de todos; o Vendedor vê só faturamento, vendas e mais vendidos | Custos e resultados são assunto da gerência |
 | 27/12/2026 | Venda cancelada sai do resultado do dia em que foi feita, e não do dia do cancelamento | O período mostra o que de fato foi vendido; um mês já fechado pode mudar |
 | 27/12/2026 | O gráfico agrupa por dia (até 45 dias), semana (até 200) ou mês; a semana começa na segunda-feira | Poucas colunas, que cabem no celular |
+| 27/12/2026 | Produção em um container só: a API serve o front-end compilado | Mesma origem, sem CORS, e um serviço a menos para manter |
+| 27/12/2026 | A VPS segue o padrão dos outros projetos: Nginx no host com HTTPS, porta só em 127.0.0.1 e o PostgreSQL da rede `backend` | Um jeito só de manter tudo; o banco não fica exposto |
+| 27/12/2026 | Container no fuso de São Paulo (`TZ`) | A regra "data até hoje" usa o relógio do servidor, que em UTC viraria o dia às 21h |
+| 27/12/2026 | Produção usa o banco `gestao_loja`, com o usuário já existente | O banco já está na VPS, com as tabelas criadas |
 
 ## Pendências e ideias
 
@@ -95,9 +100,9 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
 - [ ] Preencher Dados da loja (nome e WhatsApp do catálogo): sem o WhatsApp, os botões de contato não aparecem
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
-- [ ] No deploy: configurar `ForwardedHeaders`; atrás de um proxy, todos teriam o mesmo IP e dividiriam os limites de requisições
 - [ ] No deploy: prévia com foto ao enviar o link da peça no WhatsApp (as meta tags precisam vir prontas do servidor)
-- [ ] No deploy: servir front e API na mesma origem (ou configurar CORS) e usar HTTPS, para o cookie ser marcado como `Secure`
+- [ ] Antes da próxima migration: apontar o desenvolvimento para outro banco; hoje ele usa o mesmo da produção, e a API aplica as migrations ao iniciar
+- [ ] No deploy: agendar o backup do banco, com cópia fora da VPS
 - [ ] No deploy: usar o runtime do .NET 10.0.16 ou mais novo; a CVE-2026-128145 também atinge o runtime
 
 ## Problemas conhecidos

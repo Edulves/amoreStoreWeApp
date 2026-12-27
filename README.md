@@ -40,6 +40,8 @@ npm install
 npm run dev
 ```
 
+Produção (Docker, na VPS): [docs/DEPLOY.md](docs/DEPLOY.md)
+
 ## Autenticação (etapa 1)
 
 | Endpoint | Acesso | Descrição |
