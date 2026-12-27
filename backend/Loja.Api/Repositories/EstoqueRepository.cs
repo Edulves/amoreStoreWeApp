@@ -2,6 +2,7 @@ using Loja.Api.Data;
 using Loja.Api.Models.DTOs.Estoque;
 using Loja.Api.Models.DTOs.Produtos;
 using Loja.Api.Models.Entities;
+using Loja.Api.Models.Enums;
 using Loja.Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -41,12 +42,19 @@ public class EstoqueRepository(AppDbContext db) : IEstoqueRepository
     private static IQueryable<EstoqueDto> Projetar(IQueryable<ProdutoVariacao> consulta) =>
         consulta.Select(v => new EstoqueDto(
             v.Id, v.ProdutoId, v.Produto.Nome, v.Produto.Codigo, v.Tamanho, v.Cor, v.Sku,
-            v.ItensCompra.Sum(i => i.QuantidadeRestante), v.Ativo && v.Produto.Ativo));
+            v.Produto.PrecoVenda, v.ItensCompra.Sum(i => i.QuantidadeRestante), v.Ativo && v.Produto.Ativo));
 
     public Task<List<CompraItem>> ListarItensCompraAsync(int variacaoId) =>
         db.CompraItens.Include(i => i.Compra).Where(i => i.VariacaoId == variacaoId)
             .OrderBy(i => i.Compra.Data).ThenBy(i => i.CompraId)
             .ToListAsync();
+
+    public async Task<Dictionary<int, int>> VendidasPorItemAsync(List<int> compraItemIds) =>
+        await db.VendaItens
+            .Where(i => compraItemIds.Contains(i.CompraItemId) && i.Venda.Situacao == SituacaoVenda.Concluida)
+            .GroupBy(i => i.CompraItemId)
+            .Select(g => new { g.Key, Vendidas = g.Sum(i => i.Quantidade) })
+            .ToDictionaryAsync(g => g.Key, g => g.Vendidas);
 
     public async Task<(List<MovimentacaoDto> Itens, int Total)> ListarMovimentacoesAsync(
         int variacaoId, int pagina, int tamanho)
@@ -57,7 +65,7 @@ public class EstoqueRepository(AppDbContext db) : IEstoqueRepository
             .OrderByDescending(m => m.Id)
             .Skip((pagina - 1) * tamanho).Take(tamanho)
             .Select(m => new MovimentacaoDto(
-                m.Id, m.Tipo, m.Quantidade, m.Motivo, (int?)m.CompraItem!.CompraId, m.Usuario.Nome, m.CriadoEm))
+                m.Id, m.Tipo, m.Quantidade, m.Motivo, (int?)m.CompraItem!.CompraId, m.VendaId, m.Usuario.Nome, m.CriadoEm))
             .ToListAsync();
         return (itens, total);
     }

@@ -44,7 +44,7 @@ export function FormularioAjuste({ peca, aoSalvar }: Props) {
   if (saldos.length === 0) return <p>Esta peça ainda não entrou no estoque. Registre a primeira entrada em Compras.</p>
 
   /** Quantas peças a compra pode devolver (entrada) ou ceder (saída). */
-  const limite = (s: SaldoCompra) => (entrada ? s.quantidade - s.quantidadeRestante : s.quantidadeRestante)
+  const limite = (s: SaldoCompra) => (entrada ? s.quantidade - s.quantidadeRestante - s.vendidas : s.quantidadeRestante)
   const disponiveis = saldos.filter((s) => limite(s) > 0)
 
   const salvar = handleSubmit(async (dados) => {
@@ -83,7 +83,7 @@ export function FormularioAjuste({ peca, aoSalvar }: Props) {
       {disponiveis.length === 0 ? (
         <p className="aviso aviso--erro">
           {entrada
-            ? 'Nenhuma peça saiu das compras registradas. Para dar entrada em peças a mais, registre uma compra.'
+            ? 'Nenhuma peça saiu das compras sem ser por venda. Para peças a mais, registre uma compra; para devolver uma peça vendida, cancele a venda.'
             : 'Não há peças em estoque para retirar.'}
         </p>
       ) : (

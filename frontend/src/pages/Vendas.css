@@ -1,0 +1,49 @@
+.filtros--vendas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* No celular as duas datas dividem a linha e a situação fica abaixo */
+@media (max-width: 760px) {
+  .filtros--vendas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtros--vendas > .campo:first-child {
+    grid-column: auto !important;
+  }
+
+  .filtros--vendas > .campo:last-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+.cliente-venda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.cliente-venda p {
+  margin: 0;
+}
+
+/* O padding menor de tabela--campos é para os campos; aqui só há texto */
+@media (min-width: 761px) {
+  .tabela--detalhe-venda th,
+  .tabela--detalhe-venda td {
+    padding: 12px 16px;
+  }
+
+  .tabela--venda th:nth-child(2) {
+    width: 100px;
+  }
+
+  .tabela--venda th:nth-child(3) {
+    width: 130px;
+  }
+
+  .tabela--venda th:nth-child(4) {
+    width: 272px;
+  }
+}

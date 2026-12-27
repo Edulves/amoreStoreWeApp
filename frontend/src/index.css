@@ -18,6 +18,8 @@
   --cor-erro: #a12828;
   --cor-sucesso: #1f6350;
 
+  --seta-selecao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23242424' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+
   font-family: 'Jost Variable', system-ui, sans-serif;
   line-height: 1.5;
   color: var(--cor-texto);
@@ -188,9 +190,7 @@ h3 {
 .campo select {
   padding-right: 44px;
   appearance: none;
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23242424' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
-    no-repeat right 20px center;
+  background: #fff var(--seta-selecao) no-repeat right 20px center;
 }
 
 .campo textarea {

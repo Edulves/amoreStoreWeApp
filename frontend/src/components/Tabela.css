@@ -124,7 +124,8 @@
   padding: 8px 6px;
 }
 
-.tabela--campos input:not([type='checkbox']) {
+.tabela--campos input:not([type='checkbox']),
+.tabela--campos select {
   width: 100%;
   min-width: 0;
   height: 42px;
@@ -134,6 +135,12 @@
   background: #fff;
   color: inherit;
   font: inherit;
+}
+
+.tabela--campos select {
+  padding-right: 36px;
+  appearance: none;
+  background: #fff var(--seta-selecao) no-repeat right 16px center;
 }
 
 .tabela--campos input[type='checkbox'] {

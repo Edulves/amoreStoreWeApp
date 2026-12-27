@@ -32,7 +32,8 @@ Cada item vendido aponta para a compra de onde a peça saiu, e o lucro usa o cus
 Ao registrar a venda, o sistema sugere a compra mais antiga com peças restantes, e a equipe pode trocar. Se a quantidade
 passar do que resta em uma compra, o item é dividido entre as compras. O Vendedor vê o Id e a data da compra, não o custo.
 
-Cada item vendido guarda uma cópia dos três valores: mudar o preço do produto depois não altera o lucro de vendas antigas.
+Cada item vendido guarda uma cópia do preço de venda e do preço final: mudar o preço do produto depois não altera vendas
+antigas. O custo é sempre o da compra de origem: corrigi-lo na compra corrige também o lucro das vendas já registradas.
 
 ---
 
@@ -92,7 +93,7 @@ frontend/src/
 - **Compra** (Id, data, fornecedor) e **CompraItem** (variação, quantidade comprada, quantidade restante, custo unitário)
 - **MovimentacaoEstoque** (compra, correção de compra, perda, defeito, contagem; na etapa 6, venda e devolução)
 - **Cliente**
-- **Venda** (data, cliente opcional, usuário que registrou, situação) e **VendaItem** (variação, item da compra de origem, quantidade, preço de custo, preço de venda e preço final)
+- **Venda** (data, cliente opcional, usuário que registrou, situação) e **VendaItem** (variação, item da compra de origem, quantidade, preço de venda e preço final; o custo vem da compra)
 - **Despesa** (descrição, data, valor) e **CategoriaDespesa** (transporte, embalagem, aluguel etc.)
 
 ## 5. Etapas de desenvolvimento

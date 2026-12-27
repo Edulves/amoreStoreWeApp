@@ -1,6 +1,6 @@
 namespace Loja.Api.Models.Enums;
 
-/// <summary>Motivo de uma entrada ou saída do estoque. As vendas entram na etapa 6.</summary>
+/// <summary>Motivo de uma entrada ou saída do estoque.</summary>
 public enum TipoMovimentacao
 {
     Compra,
@@ -9,5 +9,8 @@ public enum TipoMovimentacao
     Perda,
     Defeito,
     /// <summary>Diferença encontrada ao contar as peças; pode ser para mais ou para menos.</summary>
-    Contagem
+    Contagem,
+    Venda,
+    /// <summary>Peça que voltou ao estoque pelo cancelamento de uma venda.</summary>
+    Devolucao
 }

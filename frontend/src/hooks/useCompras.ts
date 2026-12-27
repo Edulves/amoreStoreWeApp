@@ -18,7 +18,7 @@ export function useCompra(id: number) {
   return useQuery({ queryKey: chave(id), queryFn: () => comprasApi.obter(id), gcTime: 0 })
 }
 
-/** Sem id, cria; com id, altera. Muda também o estoque mostrado em produtos. */
+/** Sem id, cria; com id, altera. Muda também o estoque mostrado em produtos e o lucro das vendas. */
 export function useSalvarCompra(id?: number) {
   const cliente = useQueryClient()
   return useMutation({
@@ -29,6 +29,7 @@ export function useSalvarCompra(id?: number) {
         cliente.invalidateQueries({ queryKey: lista }),
         cliente.invalidateQueries({ queryKey: ['estoque'] }),
         cliente.invalidateQueries({ queryKey: ['produtos'] }),
+        cliente.invalidateQueries({ queryKey: ['vendas'] }),
       ])
     },
   })

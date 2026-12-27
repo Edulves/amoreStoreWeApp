@@ -94,7 +94,8 @@ Não há exclusão: os registros são desativados com `"ativo": false`.
 | `GET /api/compras`, `GET /api/compras/{id}` | Admin, Gerente | Consulta compras, com custo |
 | `POST /api/compras`, `PUT /api/compras/{id}` | Admin, Gerente | Registra ou corrige compra e atualiza o estoque |
 | `GET /api/estoque?busca=&estoque=Todos&somenteAtivas=false&pagina=1` | autenticado | Estoque por tamanho e cor |
-| `GET /api/estoque/{variacaoId}/compras`, `GET /api/estoque/{variacaoId}/movimentacoes` | Admin, Gerente | Saldo por compra e histórico |
+| `GET /api/estoque/{variacaoId}/compras` | autenticado | Saldo da peça em cada compra, sem o custo |
+| `GET /api/estoque/{variacaoId}/movimentacoes` | Admin, Gerente | Histórico de entradas e saídas |
 | `POST /api/estoque/ajustes` | Admin, Gerente | Registra perda, defeito ou contagem |
 
 ## Catálogo público (etapa 5)
@@ -109,6 +110,18 @@ Página dos clientes: http://localhost:5173/catalogo. O número que recebe as me
 | `GET /api/catalogo/produtos/{codigo}` | público | Peça com fotos e combinações em estoque; 404 se não houver mais |
 
 Só aparecem produtos ativos, marcados "Exibir no catálogo" e com estoque. Limites por IP: 120 consultas e 600 fotos por minuto.
+
+## Vendas (etapa 6)
+
+| Endpoint | Acesso | Descrição |
+|---|---|---|
+| `GET /api/vendas?de=&ate=&situacao=&pagina=1` | autenticado | Vendas por período e situação (`Concluida` ou `Cancelada`) |
+| `GET /api/vendas/{id}` | autenticado | Venda com itens e compras de origem |
+| `POST /api/vendas` | autenticado | Registra a venda e dá baixa no estoque |
+| `POST /api/vendas/{id}/cancelamento` | Admin, Gerente | Cancela a venda, com motivo, e devolve as peças ao estoque |
+
+Custo e lucro vão nulos para o Vendedor. Sem `compraItemId`, a peça sai da compra mais antiga com saldo; se a quantidade
+passar do que resta em uma compra, o item é dividido entre as compras.
 
 ## Migrations
 

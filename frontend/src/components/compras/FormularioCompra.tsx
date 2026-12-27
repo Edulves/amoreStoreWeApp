@@ -6,7 +6,7 @@ import { useFornecedores } from '../../hooks/useFornecedores'
 import type { Compra } from '../../types/compras'
 import type { Peca } from '../../types/estoque'
 import { aplicarErros } from '../../utils/errosFormulario'
-import { contar, dinheiroParaCampo, formatarDinheiro, hoje, lerDinheiro } from '../../utils/formatos'
+import { contar, dinheiroParaCampo, formatarDinheiro, hoje, lerDinheiro, lerQuantidade } from '../../utils/formatos'
 import { opcoesCadastro } from '../../utils/opcoes'
 import { Campo, CampoSelecao, CampoTexto } from '../Campo'
 import { BuscarPeca } from './BuscarPeca'
@@ -40,8 +40,6 @@ const paraFormulario = (c?: Compra): Formulario => ({
     custo: dinheiroParaCampo(i.custoUnitario),
   })),
 })
-
-const lerQuantidade = (texto: string) => (/^\d{1,6}$/.test(texto.trim()) ? Number(texto) : 0)
 
 /** Sem compra, o formulário registra uma nova. */
 export function FormularioCompra({ compra }: { compra?: Compra }) {

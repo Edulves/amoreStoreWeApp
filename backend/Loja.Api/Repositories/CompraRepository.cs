@@ -34,6 +34,8 @@ public class CompraRepository(AppDbContext db) : ICompraRepository
     public Task<List<int>> VariacoesAtivasAsync(List<int> ids) =>
         db.ProdutoVariacoes.Where(v => ids.Contains(v.Id) && v.Ativo && v.Produto.Ativo).Select(v => v.Id).ToListAsync();
 
+    public Task<bool> ItemTeveVendaAsync(int itemId) => db.VendaItens.AnyAsync(i => i.CompraItemId == itemId);
+
     public async Task AdicionarAsync(Compra compra) => await db.Compras.AddAsync(compra);
 
     public void RemoverItem(CompraItem item) => db.CompraItens.Remove(item);

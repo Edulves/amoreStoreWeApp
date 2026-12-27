@@ -11,6 +11,8 @@ const nomes: Record<TipoMovimentacao, string> = {
   Perda: 'Perda',
   Defeito: 'Defeito',
   Contagem: 'Contagem',
+  Venda: 'Venda',
+  Devolucao: 'Venda cancelada',
 }
 
 /** Tudo o que entrou e saiu da peça, do mais recente para o mais antigo. */
@@ -40,6 +42,7 @@ export function HistoricoEstoque({ variacaoId }: { variacaoId: number }) {
                   <td>
                     <span className="tabela__nome">
                       {nomes[m.tipo]}
+                      {m.vendaId && ` ${m.vendaId}`}
                       {m.compraId && ` (compra ${m.compraId})`}
                     </span>
                     {m.motivo && <span className="tabela__detalhe">{m.motivo}</span>}

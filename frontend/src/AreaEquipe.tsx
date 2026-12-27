@@ -15,6 +15,8 @@ import MinhaContaPage from './pages/MinhaContaPage'
 import ProdutoPage from './pages/ProdutoPage'
 import ProdutosPage from './pages/ProdutosPage'
 import UsuariosPage from './pages/UsuariosPage'
+import VendaPage from './pages/VendaPage'
+import VendasPage from './pages/VendasPage'
 
 /** Telas da equipe, todas com login. */
 export default function AreaEquipe() {
@@ -26,6 +28,9 @@ export default function AreaEquipe() {
           <Route element={<Layout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/minha-conta" element={<MinhaContaPage />} />
+            <Route path="/vendas" element={<VendasPage />} />
+            <Route path="/vendas/nova" element={<VendaPage />} />
+            <Route path="/vendas/:id" element={<VendaPage />} />
             <Route path="/clientes" element={<ClientesPage />} />
             <Route path="/produtos" element={<ProdutosPage />} />
             <Route path="/produtos/:id" element={<ProdutoPage />} />

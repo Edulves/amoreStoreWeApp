@@ -7,8 +7,8 @@ e as instruções para rodar, no [README](../README.md).
 
 ## Situação atual
 
-- **Última etapa concluída:** 5 — Catálogo público + WhatsApp
-- **Próxima:** 6 — Registro de vendas (não iniciada)
+- **Última etapa concluída:** 6 — Registro de vendas
+- **Próxima:** 7 — Despesas (não iniciada)
 - **Atualizado em:** 27/12/2026
 
 ## Etapas
@@ -18,7 +18,7 @@ e as instruções para rodar, no [README](../README.md).
 - [x] 3. Cadastros base
 - [x] 4. Produtos e Estoque
 - [x] 5. Catálogo público + WhatsApp
-- [ ] 6. Registro de vendas
+- [x] 6. Registro de vendas
 - [ ] 7. Despesas
 - [ ] 8. Dashboard
 - [ ] 9. Extras (opcionais)
@@ -51,7 +51,7 @@ e as instruções para rodar, no [README](../README.md).
 | 26/12/2026 | Clientes liberados a todos os perfis; fornecedores e alteração de categorias só para Admin e Gerente | O vendedor cadastra o cliente no atendimento; compras são assunto da gerência |
 | 26/12/2026 | Coluna `NomeBusca` (minúsculas, sem acentos) para pesquisar, ordenar e evitar nomes repetidos | A extensão `unaccent` do PostgreSQL exigiria criar algo além de tabelas |
 | 26/12/2026 | Catálogo público só com peças em estoque; a escolha leva ao WhatsApp Business | O sistema não vende nem recebe pagamentos: a equipe combina a venda e depois a registra |
-| 26/12/2026 | Três preços: custo, venda (catálogo) e final (venda registrada), copiados em cada item vendido | Comparar os valores e calcular o lucro sem que mudanças de preço alterem vendas antigas |
+| 26/12/2026 | Três preços: custo, venda (catálogo) e final (venda registrada); os dois últimos são copiados em cada item vendido | Comparar os valores e calcular o lucro sem que mudanças de preço alterem vendas antigas |
 | 26/12/2026 | Despesas entram no plano (etapa 7) | Transporte e outros gastos precisam ser descontados para chegar ao lucro líquido |
 | 26/12/2026 | PDV sai do plano; crediário, contas a pagar/receber, metas, relatórios e etiquetas viram extras | Chegar antes ao que a loja precisa: catálogo, vendas, despesas e dashboard |
 | 26/12/2026 | Preço de custo e lucro visíveis só para Admin e Gerente; o Vendedor vê o preço de venda e o final | Custos e resultados são assunto da gerência |
@@ -71,6 +71,11 @@ e as instruções para rodar, no [README](../README.md).
 | 27/12/2026 | Cores, botões e campos definidos só em `index.css`; `Catalogo.css` guarda o que é próprio do catálogo | Uma mudança na marca vale para o site todo |
 | 27/12/2026 | O menu mostra a logo enviada em Dados da loja ou, sem ela, a da Amore Store | Manter o envio de logo funcionando |
 | 27/12/2026 | Logo do catálogo em SVG no código (`src/assets`), e não a enviada em Dados da loja | A enviada pode ter fundo próprio, que apareceria sobre a faixa escura; trocar a logo exige trocar os arquivos |
+| 27/12/2026 | Venda registrada não é alterada: corrige-se cancelando e registrando outra | O histórico do estoque e os preços copiados continuam confiáveis |
+| 27/12/2026 | Todos os perfis registram e consultam vendas; só Admin e Gerente cancelam, com motivo | O cancelamento mexe no estoque e nos resultados |
+| 27/12/2026 | Peça vendida só volta ao estoque pelo cancelamento da venda, e não por ajuste | Voltaria duas vezes se a venda fosse cancelada depois |
+| 27/12/2026 | Se a compra escolhida não tem peças suficientes, o resto sai das outras, da mais antiga para a mais nova | A tela mostra a divisão antes de salvar |
+| 27/12/2026 | O custo do item vendido é lido da compra de origem, sem cópia na venda | O custo é sempre o que foi pago na peça: corrigir a compra corrige o lucro das vendas dela |
 
 ## Pendências e ideias
 
@@ -78,7 +83,7 @@ e as instruções para rodar, no [README](../README.md).
 - [ ] Definir um banco separado para testes, criado pelo administrador do PostgreSQL
 - [ ] Atualizar a dependência `Microsoft.Bcl.Cryptography` 10.0.2 (indireta): o build avisa de vulnerabilidade alta (NU1903, GHSA-jhxf-6qff-p2jg)
 - [ ] Avaliar: usuário desativado ainda usa o access token já emitido por até 15 minutos
-- [ ] Etapa 6: mostrar ao Vendedor o Id e a data da compra de origem (hoje `GET /api/estoque/{id}/compras` é só de Admin e Gerente)
+- [ ] Avaliar: devolução de só parte das peças de uma venda (hoje se cancela a venda inteira e se registra outra)
 - [ ] Avaliar: não há como excluir uma compra lançada em duplicidade, só corrigir os itens ou ajustar o estoque
 - [ ] Preencher Dados da loja (nome e WhatsApp do catálogo): sem o WhatsApp, os botões de contato não aparecem
 - [ ] Trocar a senha do admin de teste antes de qualquer uso real
@@ -141,3 +146,13 @@ e as instruções para rodar, no [README](../README.md).
 - Testado pela API e no navegador, em um PostgreSQL local descartável; o link do WhatsApp foi conferido, sem enviar mensagem
 - Novo visual (27/12/2026): abertura com a peça mais nova, categorias em botões, "Veja também" na página da peça e, no celular, botão do WhatsApp sempre à vista; o rodapé tem um link para falar com a loja sem escolher peça
 - Mesmo visual nas telas da equipe (27/12/2026): login, menu, tabelas, formulários e ícone da aba; `MarcaLoja` substitui `Etiqueta`. Conferido no navegador com a API simulada, em computador e celular
+
+### Etapa 6 — Registro de vendas (concluída em 27/12/2026)
+
+- `/vendas`: lista com filtros por período e situação; `/vendas/nova`: peças, preço final, compra de origem, cliente opcional (com cadastro na hora) e observações
+- Baixa automática do estoque, desconto e lucro por item; o cancelamento devolve cada peça à compra de onde saiu
+- Migration `Vendas` cria `Vendas` e `VendaItens` e a coluna `VendaId` em `MovimentacoesEstoque`
+- Migration `CustoVendaPelaCompra` retira de `VendaItens` a cópia do custo, que passou a vir da compra
+- O histórico do estoque mostra vendas e cancelamentos; item de compra que já esteve em uma venda não pode ser removido
+- Peças reutilizáveis: `EscolherCliente`, `lerQuantidade` e a opção `soComEstoque` de `BuscarPeca`
+- Testado pela API (inclusive vendas simultâneas da última peça) e no navegador, em computador e celular, em um PostgreSQL local descartável

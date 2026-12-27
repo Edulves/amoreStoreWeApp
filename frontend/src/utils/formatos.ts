@@ -50,4 +50,7 @@ export function lerDinheiro(texto: string): number | null {
   return /^\d+\.\d{1,2}$/.test(v) ? Number(v) : null
 }
 
+/** Lê uma quantidade de peças. Devolve 0 se não for um número inteiro. */
+export const lerQuantidade = (texto: string) => (/^\d{1,6}$/.test(texto.trim()) ? Number(texto) : 0)
+
 export const contar = (n: number, singular: string, plural: string) => `${n} ${n === 1 ? singular : plural}`

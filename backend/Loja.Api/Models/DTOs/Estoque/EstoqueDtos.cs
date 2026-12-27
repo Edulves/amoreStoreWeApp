@@ -7,13 +7,15 @@ namespace Loja.Api.Models.DTOs.Estoque;
 /// <summary>Estoque de uma combinação de tamanho e cor. Ativo considera o produto e a combinação.</summary>
 public record EstoqueDto(
     int VariacaoId, int ProdutoId, string Produto, string Codigo, string Tamanho, string Cor, string Sku,
-    int Estoque, bool Ativo);
+    decimal PrecoVenda, int Estoque, bool Ativo);
 
-/// <summary>Quanto resta da peça em cada compra, sem o custo.</summary>
-public record SaldoCompraDto(int CompraItemId, int CompraId, DateOnly Data, int Quantidade, int QuantidadeRestante);
+/// <summary>Quanto resta da peça em cada compra, sem o custo: o Vendedor também consulta, ao registrar uma venda.</summary>
+/// <param name="Vendidas">Peças em vendas não canceladas; só voltam ao estoque se a venda for cancelada.</param>
+public record SaldoCompraDto(
+    int CompraItemId, int CompraId, DateOnly Data, int Quantidade, int QuantidadeRestante, int Vendidas);
 
 public record MovimentacaoDto(
-    int Id, TipoMovimentacao Tipo, int Quantidade, string? Motivo, int? CompraId, string Usuario, DateTime CriadoEm);
+    int Id, TipoMovimentacao Tipo, int Quantidade, string? Motivo, int? CompraId, int? VendaId, string Usuario, DateTime CriadoEm);
 
 public record AjusteEstoqueRequest
 {

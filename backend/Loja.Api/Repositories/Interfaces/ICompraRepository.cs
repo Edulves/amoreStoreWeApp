@@ -10,6 +10,8 @@ public interface ICompraRepository
     Task<Compra?> ObterPorIdAsync(int id);
     /// <summary>Dos ids informados, os de variações ativas de produtos ativos.</summary>
     Task<List<int>> VariacoesAtivasAsync(List<int> ids);
+    /// <summary>Se o item aparece em alguma venda, mesmo cancelada.</summary>
+    Task<bool> ItemTeveVendaAsync(int itemId);
     Task AdicionarAsync(Compra compra);
     void RemoverItem(CompraItem item);
     Task SalvarAsync();

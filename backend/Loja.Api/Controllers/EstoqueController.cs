@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Loja.Api.Controllers;
 
-/// <summary>Todos os perfis consultam o estoque; histórico, saldo por compra e ajustes são de Admin e Gerente.</summary>
+/// <summary>Todos os perfis consultam o estoque e o saldo por compra, sem custo; histórico e ajustes são de Admin e Gerente.</summary>
 [ApiController]
 [Route("api/estoque")]
 [Authorize]
@@ -19,7 +19,6 @@ public class EstoqueController(IEstoqueService estoqueService) : ControllerBase
         Ok(await estoqueService.ListarAsync(filtro));
 
     [HttpGet("{variacaoId:int}/compras")]
-    [Authorize(Roles = "Admin,Gerente")]
     public async Task<ActionResult<List<SaldoCompraDto>>> ListarSaldos(int variacaoId) =>
         Ok(await estoqueService.ListarSaldosAsync(variacaoId));
 

@@ -64,6 +64,10 @@ public class CompraService(
             if (removido.QuantidadeRestante != removido.Quantidade)
                 throw new RegraNegocioException($"{Descrever(removido)} já teve saída do estoque e não pode ser removida da compra.");
 
+            // Uma venda cancelada devolve as peças, mas continua apontando para a compra
+            if (await compras.ItemTeveVendaAsync(removido.Id))
+                throw new RegraNegocioException($"{Descrever(removido)} está em uma venda cancelada e não pode ser removida da compra.");
+
             Registrar(removido.VariacaoId, null, -removido.Quantidade, $"Peça removida da compra {compra.Id}");
             compra.Itens.Remove(removido);
             compras.RemoverItem(removido);

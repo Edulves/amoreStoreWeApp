@@ -415,6 +415,9 @@ namespace Loja.Api.Data.Migrations
                     b.Property<int>("VariacaoId")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("VendaId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CompraItemId");
@@ -422,6 +425,8 @@ namespace Loja.Api.Data.Migrations
                     b.HasIndex("UsuarioId");
 
                     b.HasIndex("VariacaoId");
+
+                    b.HasIndex("VendaId");
 
                     b.ToTable("MovimentacoesEstoque", (string)null);
                 });
@@ -669,6 +674,101 @@ namespace Loja.Api.Data.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.Venda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CanceladaEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CanceladaPorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<string>("MotivoCancelamento")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Situacao")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CanceladaPorId");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("Data");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Vendas", (string)null);
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.VendaItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompraItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("PrecoFinal")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<decimal>("PrecoVenda")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VariacaoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VendaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompraItemId");
+
+                    b.HasIndex("VariacaoId");
+
+                    b.HasIndex("VendaId", "CompraItemId")
+                        .IsUnique();
+
+                    b.ToTable("VendaItens", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VendaItens_Quantidade", "\"Quantidade\" > 0");
+                        });
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.Compra", b =>
                 {
                     b.HasOne("Loja.Api.Models.Entities.Fornecedor", "Fornecedor")
@@ -734,11 +834,18 @@ namespace Loja.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Loja.Api.Models.Entities.Venda", "Venda")
+                        .WithMany()
+                        .HasForeignKey("VendaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("CompraItem");
 
                     b.Navigation("Usuario");
 
                     b.Navigation("Variacao");
+
+                    b.Navigation("Venda");
                 });
 
             modelBuilder.Entity("Loja.Api.Models.Entities.Produto", b =>
@@ -799,6 +906,58 @@ namespace Loja.Api.Data.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("Loja.Api.Models.Entities.Venda", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.Usuario", "CanceladaPor")
+                        .WithMany()
+                        .HasForeignKey("CanceladaPorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Loja.Api.Models.Entities.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Loja.Api.Models.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CanceladaPor");
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.VendaItem", b =>
+                {
+                    b.HasOne("Loja.Api.Models.Entities.CompraItem", "CompraItem")
+                        .WithMany()
+                        .HasForeignKey("CompraItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.ProdutoVariacao", "Variacao")
+                        .WithMany()
+                        .HasForeignKey("VariacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Loja.Api.Models.Entities.Venda", "Venda")
+                        .WithMany("Itens")
+                        .HasForeignKey("VendaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CompraItem");
+
+                    b.Navigation("Variacao");
+
+                    b.Navigation("Venda");
+                });
+
             modelBuilder.Entity("Loja.Api.Models.Entities.Compra", b =>
                 {
                     b.Navigation("Itens");
@@ -825,6 +984,11 @@ namespace Loja.Api.Data.Migrations
             modelBuilder.Entity("Loja.Api.Models.Entities.Usuario", b =>
                 {
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Loja.Api.Models.Entities.Venda", b =>
+                {
+                    b.Navigation("Itens");
                 });
 #pragma warning restore 612, 618
         }

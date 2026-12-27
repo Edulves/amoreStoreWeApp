@@ -12,6 +12,10 @@ public class MovimentacaoEstoque
     /// <summary>Nulo quando o item foi removido da compra depois.</summary>
     public int? CompraItemId { get; set; }
     public CompraItem? CompraItem { get; set; }
+
+    /// <summary>Preenchido na venda e na devolução.</summary>
+    public int? VendaId { get; set; }
+    public Venda? Venda { get; set; }
     public TipoMovimentacao Tipo { get; set; }
 
     /// <summary>Positiva na entrada e negativa na saída.</summary>

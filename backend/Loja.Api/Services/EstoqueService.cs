@@ -22,8 +22,11 @@ public class EstoqueService(IEstoqueRepository estoque) : IEstoqueService
     public async Task<List<SaldoCompraDto>> ListarSaldosAsync(int variacaoId)
     {
         await BuscarAsync(variacaoId);
-        return (await estoque.ListarItensCompraAsync(variacaoId))
-            .Select(i => new SaldoCompraDto(i.Id, i.CompraId, i.Compra.Data, i.Quantidade, i.QuantidadeRestante))
+        var itens = await estoque.ListarItensCompraAsync(variacaoId);
+        var vendidas = await estoque.VendidasPorItemAsync(itens.Select(i => i.Id).ToList());
+        return itens
+            .Select(i => new SaldoCompraDto(
+                i.Id, i.CompraId, i.Compra.Data, i.Quantidade, i.QuantidadeRestante, vendidas.GetValueOrDefault(i.Id)))
             .ToList();
     }
 
@@ -54,21 +57,24 @@ public class EstoqueService(IEstoqueRepository estoque) : IEstoqueService
             if (itens.Count == 0) throw new RegraNegocioException("Esta peça não faz parte da compra escolhida.");
         }
 
-        if (quantidade > 0) Devolver();
+        if (quantidade > 0) await DevolverAsync();
         else Retirar();
 
         await estoque.SalvarAsync();
         return await BuscarAsync(variacaoId);
 
         // Uma peça só volta para uma compra de onde saiu: assim ela mantém o custo real
-        void Devolver()
+        async Task DevolverAsync()
         {
             if (request.CompraItemId is null)
                 throw new RegraNegocioException("Escolha a compra para a qual as peças voltam.");
-            var saiu = itens[0].Quantidade - itens[0].QuantidadeRestante;
+            // Peça vendida só volta com o cancelamento da venda; senão, voltaria duas vezes
+            var vendidas = (await estoque.VendidasPorItemAsync([itens[0].Id])).GetValueOrDefault(itens[0].Id);
+            var saiu = itens[0].Quantidade - itens[0].QuantidadeRestante - vendidas;
             if (quantidade > saiu)
-                throw new RegraNegocioException(
-                    $"Só {saiu} peça(s) saíram desta compra. Para peças a mais, registre uma nova compra.");
+                throw new RegraNegocioException(vendidas == 0
+                    ? $"Só {saiu} peça(s) saíram desta compra. Para peças a mais, registre uma nova compra."
+                    : $"Só {saiu} peça(s) saíram desta compra sem ser por venda. Para devolver uma peça vendida, cancele a venda.");
             Movimentar(itens[0], quantidade);
         }
 

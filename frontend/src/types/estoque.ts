@@ -9,6 +9,7 @@ export interface Peca {
   tamanho: string
   cor: string
   sku: string
+  precoVenda: number
   estoque: number
   ativo: boolean
 }
@@ -27,10 +28,12 @@ export interface SaldoCompra {
   data: string
   quantidade: number
   quantidadeRestante: number
+  /** Peças em vendas não canceladas: só voltam ao estoque se a venda for cancelada. */
+  vendidas: number
 }
 
 export type TipoAjuste = 'Perda' | 'Defeito' | 'Contagem'
-export type TipoMovimentacao = TipoAjuste | 'Compra' | 'CorrecaoCompra'
+export type TipoMovimentacao = TipoAjuste | 'Compra' | 'CorrecaoCompra' | 'Venda' | 'Devolucao'
 
 export interface Movimentacao {
   id: number
@@ -39,6 +42,7 @@ export interface Movimentacao {
   quantidade: number
   motivo: string | null
   compraId: number | null
+  vendaId: number | null
   usuario: string
   criadoEm: string
 }

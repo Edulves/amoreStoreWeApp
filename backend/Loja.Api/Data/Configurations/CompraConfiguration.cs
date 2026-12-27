@@ -42,6 +42,7 @@ public class MovimentacaoEstoqueConfiguration : IEntityTypeConfiguration<Movimen
         b.Property(m => m.Motivo).HasMaxLength(200);
         b.HasOne(m => m.Variacao).WithMany().HasForeignKey(m => m.VariacaoId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(m => m.CompraItem).WithMany().HasForeignKey(m => m.CompraItemId).OnDelete(DeleteBehavior.SetNull);
+        b.HasOne(m => m.Venda).WithMany().HasForeignKey(m => m.VendaId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(m => m.Usuario).WithMany().HasForeignKey(m => m.UsuarioId).OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -9,15 +9,17 @@ import './BuscarPeca.css'
 interface Props {
   /** Ids das variações que já estão na lista. */
   incluidas: number[]
+  /** Na venda, só aparecem peças que podem sair do estoque. */
+  soComEstoque?: boolean
   aoEscolher: (peca: Peca) => void
 }
 
 /** Pesquisa uma peça (produto, tamanho e cor). A pesquisa continua aberta para incluir várias seguidas. */
-export function BuscarPeca({ incluidas, aoEscolher }: Props) {
+export function BuscarPeca({ incluidas, soComEstoque = false, aoEscolher }: Props) {
   const [busca, setBusca] = useState('')
   const adiada = useValorAdiado(busca.trim())
   const { data, error, isPlaceholderData } = useEstoque(
-    { busca: adiada, estoque: 'Todos', somenteAtivas: true, pagina: 1 },
+    { busca: adiada, estoque: soComEstoque ? 'ComEstoque' : 'Todos', somenteAtivas: true, pagina: 1 },
     adiada !== '',
   )
   const mostrar = busca.trim() !== '' && adiada !== ''
@@ -48,7 +50,9 @@ export function BuscarPeca({ incluidas, aoEscolher }: Props) {
         </p>
       )}
       {mostrar && data?.total === 0 && (
-        <p role="status">Nenhuma peça encontrada. O produto precisa estar cadastrado e ativo.</p>
+        <p role="status">
+          Nenhuma peça encontrada. O produto precisa estar cadastrado{soComEstoque ? ', ativo e com estoque' : ' e ativo'}.
+        </p>
       )}
       {mostrar && data && data.total > 0 && (
         <ul aria-label="Peças encontradas">
